@@ -7,34 +7,34 @@ const PROJECTS = {
     eyebrow: "01 / FLAGSHIP MICROSERVICE",
     title: "Solver-Standalone — Dual-Engine Vision & OCR API",
     summary:
-      "Cloud-hosted asynchronous visual screen solver microservice built with FastAPI and Python, decoupling high-DPI screen capture preprocessing and OCR extraction from upstream multimodal reasoning.",
-    pipeline: ["Screen Buffer (~12ms)", "FastAPI Async Queue (~8ms)", "OCR Preprocess (~38ms)", "Vision Router (~215ms)", "JSON Payload (<320ms P99)"],
+      "Cloud-hosted asynchronous visual screen solver microservice built with FastAPI and Python, separating screen capture preprocessing and OCR extraction from upstream multimodal reasoning.",
+    pipeline: ["Screen Buffer", "FastAPI Async Router", "OCR Preprocess", "Vision Inference", "Typed JSON Payload"],
     problem:
-      "Monolithic vision pipelines suffered 1.4s–2.8s response delays due to raw uncompressed screenshot payloads and blocking inference requests.",
+      "Coupling image preprocessing, OCR text parsing, and multimodal inference into a single synchronous request path makes debugging and worker scaling brittle.",
     tradeoff:
-      "Decoupled non-blocking FastAPI preprocessing (fast image downsampling + OCR parsing) from generative token generation, cutting end-to-end P99 latency below 320ms.",
+      "Decoupled non-blocking FastAPI preprocessing from model dispatch under Uvicorn ASGI so image capture and OCR prep stay isolated behind OpenAPI schema contracts.",
     highlights: [
       "Deployed live on Render Cloud via Uvicorn ASGI worker pipeline.",
-      "Exposes OpenAPI / Swagger endpoints with CORS support for client tools.",
+      "Exposes interactive OpenAPI / Swagger endpoints with CORS support.",
       "Separates visual bounding preprocessing from asynchronous model calls."
     ],
     repoUrl: "https://github.com/Anurag637/Solver-Standalone",
     demoUrl: "https://screensolver-api.onrender.com/"
   },
   "llm-gateway": {
-    eyebrow: "02 / PRODUCTION LLM INFRASTRUCTURE",
+    eyebrow: "02 / LLM GATEWAY SYSTEM",
     title: "LLM Inference Gateway & Prompt Router (QChat)",
     summary:
-      "High-throughput FastAPI inference proxy engineered with Python and Hugging Face Transformers. Evaluates query complexity and checks Redis semantic vector similarity to cut redundant upstream token costs.",
-    pipeline: ["Incoming Prompt", "Complexity Classifier", "Redis Cosine Cache", "Hit (42ms) / Miss (310ms)", "Stream Response"],
+      "Built an LLM Inference Gateway and Prompt Router with FastAPI for request routing, caching, and monitoring using Python and Hugging Face Transformers, deployed on Vercel.",
+    pipeline: ["Incoming Prompt", "Complexity Router", "Request Cache", "Hugging Face / LLM Dispatch", "Gateway Telemetry"],
     problem:
-      "Conversational AI agents repeatedly generate full LLM completions for semantically similar prompts, inflating token spend and tail latency.",
+      "Routing every prompt blindly to a heavy model wastes inference compute and makes request monitoring across heterogeneous LLM backends harder to govern.",
     tradeoff:
-      "Added Redis vector similarity matching with a 0.85 cosine threshold over exact string hashing, achieving 42ms cache hits and reducing upstream API cost by 62%.",
+      "Centralized FastAPI routing rules with prompt caching and gateway monitoring inside a single proxy interface.",
     highlights: [
-      "Benchmarked 850+ requests/second peak proxy capacity with 42ms P99 cache hits.",
-      "Live Playground, Metrics dashboard, and Auto-Route registry hosted on Vercel.",
-      "Degrades gracefully to direct model routing if the vector cache pool drops."
+      "Built with Python, FastAPI, and Hugging Face Transformers.",
+      "Live Playground, Metrics, and Model Registry interface deployed on Vercel.",
+      "Implements complexity-aware prompt routing, caching, and monitoring."
     ],
     repoUrl: "https://github.com/Anurag637/QChat",
     demoUrl: "https://qchat-gateway.vercel.app/"
@@ -43,20 +43,16 @@ const PROJECTS = {
     eyebrow: "03 / COMPUTER VISION FORENSICS",
     title: "Deepfake Detection System (DFDC & FaceForensics++)",
     summary:
-      "CNN-based video deepfake forensic detector built with Python, TensorFlow, OpenCV, MTCNN, FastAPI, and Streamlit to identify spatial facial manipulation artifacts.",
-    pipeline: ["Video Stream", "MTCNN Face Alignment", "EfficientNet Spatial", "Forensic Classifier", "Score Output"],
+      "CNN-based deepfake detection system built using Python, Deep Learning, OpenCV, TensorFlow, FastAPI, and Streamlit across the DFDC and FaceForensics++ datasets.",
+    pipeline: ["Video / Media Input", "OpenCV Frame Align", "TensorFlow CNN", "FastAPI Endpoint", "Streamlit Inspector"],
     problem:
-      "Raw whole-frame CNN models experience high false positives under head pose variation and video compression noise.",
+      "Unaligned video frames and background compression noise obscure facial manipulation artifacts when classifying raw full frames.",
     tradeoff:
-      "Paired MTCNN facial landmark cropping with EfficientNet feature extraction to isolate boundary artifacts around eyes and jawlines.",
-    ablation: [
-      { variant: "Naive Single-Frame ResNet-50", latency: "210ms / frame", metric: "86.4% AUC", decision: "Dropped (high pose FP rate)" },
-      { variant: "MTCNN + EfficientNet Pipeline", latency: "120ms / frame", metric: "94.2% AUC (DFDC)", decision: "Adopted (43% faster, higher accuracy)" }
-    ],
+      "Paired OpenCV frame extraction and face-region preprocessing with TensorFlow CNN classification, exposed through both a FastAPI route and Streamlit UI.",
     highlights: [
-      "Trained and validated across DFDC and FaceForensics++ datasets.",
-      "Exposes both a FastAPI scoring endpoint and an interactive Streamlit frame inspector.",
-      "Sustains ~120ms per-frame inference latency."
+      "Developed and evaluated on DFDC and FaceForensics++ datasets.",
+      "Uses OpenCV for preprocessing paired with a TensorFlow CNN classifier.",
+      "Exposes both a FastAPI backend API and interactive Streamlit front end."
     ],
     repoUrl: "https://github.com/Anurag637/Deepfake-Detection",
     demoUrl: null
@@ -65,16 +61,16 @@ const PROJECTS = {
     eyebrow: "04 / MICROSOFT & SAP TECHSAKSHAM",
     title: "Resume Screening & Ranking System",
     summary:
-      "Semantic candidate screening engine engineered with Python, SpaCy, Scikit-learn, PDFPlumber, and DocX to rank resumes accurately against job descriptions.",
-    pipeline: ["PDF / DocX Ingestion", "SpaCy Tokenization", "Dense Embeddings", "Cosine Ranking", "Top-5 Shortlist"],
+      "NLP-based Resume Screening and Ranking System developed during the Edunet Foundation TechSaksham internship (in collaboration with Microsoft & SAP) using Python, NLP, and Scikit-learn.",
+    pipeline: ["Resume Ingestion", "Text Preprocessing", "NLP Vectorization", "Scikit-learn Ranking", "Candidate Shortlist"],
     problem:
-      "Naive keyword-frequency ATS filters are vulnerable to white-text keyword stuffing and miss contextual skill equivalence.",
+      "Manual screening across large resume batches is slow and inconsistent when matching candidate skill profiles against role descriptions.",
     tradeoff:
-      "Combined SpaCy entity extraction with semantic cosine similarity over plain TF keyword matching, eliminating keyword-stuffing exploits.",
+      "Built structured text preprocessing, feature extraction, and Scikit-learn ranking with model evaluation and web deployment.",
     highlights: [
-      "Built during the Edunet Foundation AI Internship (Microsoft & SAP TechSaksham).",
-      "Processes dossiers in under 180ms and reduced manual screening overhead by 70%.",
-      "Interactive recruiter dashboard shipped via Streamlit."
+      "Developed during Edunet Foundation AI Internship (Microsoft & SAP TechSaksham).",
+      "Implemented end-to-end data preprocessing, model evaluation, and deployment.",
+      "Built with Python, NLP, and Scikit-learn."
     ],
     repoUrl: "https://github.com/Anurag637/Resume-Ranking",
     demoUrl: null
@@ -83,20 +79,20 @@ const PROJECTS = {
     eyebrow: "05 / C-DAC DATA SCIENCE INTERNSHIP",
     title: "Spam Email Classification System",
     summary:
-      "End-to-end NLP classification pipeline built during C-DAC Noida internship using TF-IDF vectorization and evaluated across Logistic Regression and SVM classifiers.",
-    pipeline: ["Email Text", "NLP Tokenization", "TF-IDF Vectorizer", "SVM / LogReg", "Streamlit App"],
+      "End-to-end NLP classification pipeline built during C-DAC Noida internship using tokenization and TF-IDF feature weighting, evaluating Logistic Regression and SVM models in a live Streamlit app.",
+    pipeline: ["Email Text", "NLP Tokenization", "TF-IDF Vectorizer", "LogReg vs SVM", "Streamlit Web App"],
     problem:
-      "Detecting obfuscated spam payloads requires balanced precision/recall without heavy transformer inference cost.",
+      "Raw text messages require normalized feature representation and comparative classifier selection to distinguish spam reliably from ham.",
     tradeoff:
-      "Benchmarked linear SVM vs Logistic Regression over n-gram TF-IDF features, achieving 98.6% classification accuracy under 15ms inference.",
+      "Combined NLP tokenization with TF-IDF vectorization and compared Logistic Regression against Support Vector Machines (SVM) before deploying via Streamlit.",
     ablation: [
-      { variant: "Multinomial Naive Bayes", latency: "<10ms", metric: "95.8% Acc", decision: "Baseline" },
-      { variant: "Logistic Regression + TF-IDF", latency: "12ms", metric: "97.9% Acc", decision: "Runner-up" },
-      { variant: "Linear SVM + TF-IDF N-Grams", latency: "<15ms", metric: "98.6% Acc", decision: "Selected Classifier" }
+      { variant: "Logistic Regression + TF-IDF", latency: "Evaluated", metric: "Linear Probabilistic", decision: "Benchmarked baseline" },
+      { variant: "SVM + TF-IDF", latency: "Evaluated", metric: "Margin Classifier", decision: "Benchmarked & deployed" }
     ],
     highlights: [
-      "Engineered during Data Science Internship at C-DAC Noida (June–July 2024).",
-      "Deployed as an interactive live Streamlit text classification interface."
+      "Built during Data Science Internship at C-DAC Noida (June–July 2024).",
+      "Evaluated Logistic Regression and SVM classifiers over TF-IDF text features.",
+      "Deployed as an interactive live Streamlit web application."
     ],
     repoUrl: "https://github.com/Anurag637",
     demoUrl: null
@@ -107,40 +103,19 @@ const SKILL_CONNECTIONS = {
   Python: ["Solver-Standalone", "QChat Gateway", "Deepfake Detection", "Resume Screener", "Spam Classifier", "All 3 Internships"],
   FastAPI: ["Solver-Standalone (Render)", "QChat Gateway (Vercel)", "Deepfake Detection API"],
   LLMs: ["Solver-Standalone Reasoning", "QChat Prompt Router"],
-  RAG: ["QChat Semantic Vector Cache", "Resume Dense Embeddings"],
-  TensorFlow: ["Deepfake Detection (CNN)", "MTCNN + EfficientNet Pipeline"],
-  "Scikit-learn": ["Resume Screening Engine", "Spam Classifier (SVM / LogReg)"],
+  RAG: ["QChat Request Context & Retrieval Patterns"],
+  TensorFlow: ["Deepfake Detection CNN (DFDC & FaceForensics++)"],
+  "Scikit-learn": ["Resume Screening & Ranking", "Spam Classifier (LogReg & SVM)"],
   NLP: ["Resume Screening System", "Spam Email Classification (C-DAC)"],
-  OpenCV: ["Deepfake Frame Alignment & Heatmap Inspection"],
-  Streamlit: ["Deepfake Inspector UI", "Resume Screening App", "Spam Classifier App"],
-  Vercel: ["QChat AI Gateway (Live)", "Portfolio Platform"],
-  Render: ["Solver-Standalone Cloud API (Live)"],
-  "Deep Learning": ["Deepfake Detection (DFDC & FaceForensics++)"],
-  Java: ["Object-Oriented Systems & DSA"],
+  OpenCV: ["Deepfake Frame Preprocessing & Facial ROI Extraction"],
+  Streamlit: ["Deepfake Inspector UI", "Spam Email Classification App"],
+  Vercel: ["QChat AI Gateway (Live)"],
+  Render: ["Solver-Standalone API (Live)"],
+  "Deep Learning": ["Deepfake Detection System (DFDC & FaceForensics++)"],
   DSA: ["LeetCode (@Anurag637) — 145 Problems Solved"],
-  SQL: ["Relational Querying & Data Engineering Pipelines"],
-  AWS: ["Cloud Fundamentals & Inference Hosting Concepts"],
-  Matplotlib: ["Model Evaluation & Error Analysis Curves"],
-  Docker: ["Reproducible Microservice Container Packaging"],
-  Railway: ["Cloud Service Deployment Workflows"],
-  "Power BI": ["Analytical Metrics & KPI Dashboards"],
-  Git: ["GitHub (@Anurag637) — 36 Public Repositories"],
-  IDEs: ["VS Code, Jupyter Notebook, PyCharm, Apache NetBeans"]
-};
-
-const QA_RESPONSES = {
-  internships:
-    "<strong>3 Verified Internships:</strong><br>• <strong>MAN MACHINE Technocrats</strong> (June 2026 – Sep 2026, Bangalore): ML Intern building Python feature engineering pipelines and testing production ML apps.<br>• <strong>Edunet Foundation (Microsoft &amp; SAP TechSaksham)</strong> (Feb–Mar 2025, Remote): Built an NLP Resume Screening &amp; Ranking System.<br>• <strong>C-DAC Noida</strong> (June–July 2024): Data Science Intern building a TF-IDF/SVM Spam Classifier.",
-  solver:
-    "<strong>Solver-Standalone</strong> is Anurag's flagship asynchronous FastAPI microservice (<a href='https://screensolver-api.onrender.com/' target='_blank' rel='noreferrer'>screensolver-api.onrender.com</a>) decoupling OCR screen capture preprocessing from multimodal LLM reasoning under 320ms P99.",
-  qchat:
-    "<strong>QChat Gateway</strong> (<a href='https://qchat-gateway.vercel.app/' target='_blank' rel='noreferrer'>qchat-gateway.vercel.app</a>) routes LLM prompts via FastAPI and Hugging Face Transformers with Redis semantic caching, achieving <strong>42ms cache hits</strong>, <strong>850+ req/s</strong> peak load, and <strong>62% cost reduction</strong>.",
-  deepfake:
-    "The <strong>Deepfake Detection System</strong> combines MTCNN face alignment and EfficientNet spatial features in TensorFlow + OpenCV, evaluated on <strong>DFDC</strong> and <strong>FaceForensics++</strong> with <strong>94.2% AUC</strong> at ~120ms/frame.",
-  leetcode:
-    "Anurag solves DSA problems on <a href='https://leetcode.com/u/Anurag637/' target='_blank' rel='noreferrer'>LeetCode (@Anurag637)</a> — currently <strong>145 solved</strong> (73 Easy, 64 Medium, 8 Hard).",
-  education:
-    "Anurag is pursuing <strong>B.Tech Computer Science (AI &amp; ML)</strong> at K. R. Mangalam University (2023–2027) with an <strong>8.5 / 10.0 CGPA</strong>, and won <strong>1st Prize at HACK4 Kaggle Hackathon (April 2025)</strong>."
+  Docker: ["Containerized Python / FastAPI Deployment Workflows"],
+  Railway: ["Cloud Application Hosting Workflows"],
+  Git: ["GitHub (@Anurag637) — 36 Public Repositories"]
 };
 
 function showToast(text) {
@@ -387,250 +362,19 @@ function initProximitySpotlight() {
   );
 }
 
-/* 3. Interactive Solver Pipeline SVG Stage Readout */
-function initSolverPipelineStages() {
-  const readout = document.getElementById("solver-stage-readout");
-  if (!readout) return;
-  document.querySelectorAll("#solver-arch-svg .svg-stage").forEach((stage) => {
-    stage.addEventListener("pointerenter", () => {
-      readout.textContent = stage.dataset.stage || "";
+/* 3. Interactive Pipeline SVG Stage Readout (Solver & Deepfake) */
+function initPipelineStages() {
+  const bindSvg = (svgId, readoutId) => {
+    const readout = document.getElementById(readoutId);
+    if (!readout) return;
+    document.querySelectorAll(`#${svgId} .svg-stage`).forEach((stage) => {
+      stage.addEventListener("pointerenter", () => {
+        readout.textContent = stage.dataset.stage || "";
+      });
     });
-  });
-}
-
-/* 4. QChat Interactive Cosine Similarity & Savings Curve (slider + Canvas) */
-function initQChatCurve() {
-  const slider = document.getElementById("qchat-tau-slider");
-  const tauValEl = document.getElementById("qchat-tau-val");
-  const badgeEl = document.getElementById("qchat-eval-badge");
-  const canvas = document.getElementById("qchat-curve-canvas");
-  if (!slider || !canvas) return;
-
-  const ctx = canvas.getContext("2d");
-  const W = 440, H = 110;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
-  ctx.scale(dpr, dpr);
-
-  function computeMetrics(tau) {
-    const savings = Math.max(14, Math.min(84, Math.round((1.01 - tau) * 388)));
-    const blendedMs = Math.round(42 * (savings / 100) + 310 * (1 - savings / 100));
-    return { savings, blendedMs };
-  }
-
-  function draw() {
-    const tau = parseFloat(slider.value);
-    slider.style.setProperty("--attr-min", slider.min);
-    slider.style.setProperty("--attr-max", slider.max);
-    slider.style.setProperty("--control-value", slider.value);
-    if (tauValEl) tauValEl.textContent = tau.toFixed(2);
-
-    const { savings, blendedMs } = computeMetrics(tau);
-    if (badgeEl) badgeEl.textContent = `${savings}% Cost Cut · ~${blendedMs}ms Blended`;
-
-    const { accent, accent2, muted, gridLine, areaStart, areaEnd } = resolveCanvasTheme();
-
-    ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = gridLine;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(12, H - 18);
-    ctx.lineTo(W - 12, H - 18);
-    ctx.stroke();
-
-    // Area fill under savings curve across tau [0.70 .. 0.98]
-    const areaGrad = ctx.createLinearGradient(0, 14, 0, H - 18);
-    areaGrad.addColorStop(0, areaStart);
-    areaGrad.addColorStop(1, areaEnd);
-    ctx.fillStyle = areaGrad;
-    ctx.beginPath();
-    for (let i = 0; i <= 28; i++) {
-      const t = 0.7 + i * 0.01;
-      const m = computeMetrics(t);
-      const px = 14 + (i / 28) * (W - 28);
-      const py = H - 22 - (m.savings / 100) * (H - 36);
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.lineTo(W - 14, H - 18);
-    ctx.lineTo(14, H - 18);
-    ctx.closePath();
-    ctx.fill();
-
-    // Curve stroke with horizontal accent gradient
-    const strokeGrad = ctx.createLinearGradient(14, 0, W - 14, 0);
-    strokeGrad.addColorStop(0, accent);
-    strokeGrad.addColorStop(1, accent2);
-    ctx.strokeStyle = strokeGrad;
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    for (let i = 0; i <= 28; i++) {
-      const t = 0.7 + i * 0.01;
-      const m = computeMetrics(t);
-      const px = 14 + (i / 28) * (W - 28);
-      const py = H - 22 - (m.savings / 100) * (H - 36);
-      if (i === 0) ctx.moveTo(px, py);
-      else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-
-    // Active Marker with glowing halo
-    const norm = (tau - 0.7) / 0.28;
-    const ax = 14 + norm * (W - 28);
-    const ay = H - 22 - (savings / 100) * (H - 36);
-    ctx.fillStyle = accent2;
-    ctx.globalAlpha = 0.25;
-    ctx.beginPath();
-    ctx.arc(ax, ay, 9, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = accent;
-    ctx.beginPath();
-    ctx.arc(ax, ay, 4.8, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = accent2;
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-
-    ctx.fillStyle = muted;
-    ctx.font = "10px monospace";
-    ctx.fillText("τ=0.70 (High Recall)", 14, H - 5);
-    ctx.fillText("τ=0.98 (Strict Exact)", W - 126, H - 5);
-  }
-
-  slider.addEventListener("input", draw);
-  const themeMeta = document.querySelector('meta[name="color-scheme"]');
-  if (themeMeta) {
-    new MutationObserver(draw).observe(themeMeta, { attributes: true, attributeFilter: ["content"] });
-  }
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
-  draw();
-}
-
-/* 5. Deepfake Forensic Before/After Split-Lens Canvas */
-function initDeepfakeForensicLens() {
-  const slider = document.getElementById("forensic-split-slider");
-  const overlay = document.getElementById("forensic-overlay");
-  const divider = document.getElementById("forensic-divider");
-  const pctEl = document.getElementById("forensic-pct");
-  const rgbCanvas = document.getElementById("forensic-rgb-canvas");
-  const camCanvas = document.getElementById("forensic-cam-canvas");
-  if (!slider || !rgbCanvas || !camCanvas) return;
-
-  function drawForensicPair() {
-    const W = 440, H = 220;
-    const rCtx = rgbCanvas.getContext("2d");
-    const cCtx = camCanvas.getContext("2d");
-
-    // 1. Procedural Raw RGB Frame (Camera Viewfinder Grid + Crisp Wireframe Facial Mesh)
-    rCtx.fillStyle = "#0b101b";
-    rCtx.fillRect(0, 0, W, H);
-    const grad = rCtx.createRadialGradient(W / 2, H / 2, 10, W / 2, H / 2, 145);
-    grad.addColorStop(0, "#243249");
-    grad.addColorStop(1, "#090d16");
-    rCtx.fillStyle = grad;
-    rCtx.fillRect(0, 0, W, H);
-
-    // Subtle calibration grid so right side feels technical & intentional
-    rCtx.strokeStyle = "rgba(148, 163, 184, 0.09)";
-    rCtx.lineWidth = 1;
-    for (let gx = 28; gx < W; gx += 28) {
-      rCtx.beginPath();
-      rCtx.moveTo(gx, 0);
-      rCtx.lineTo(gx, H);
-      rCtx.stroke();
-    }
-    for (let gy = 28; gy < H; gy += 28) {
-      rCtx.beginPath();
-      rCtx.moveTo(0, gy);
-      rCtx.lineTo(W, gy);
-      rCtx.stroke();
-    }
-
-    // Crisp face wireframe contour + facial proportion guides
-    rCtx.strokeStyle = "rgba(226, 232, 240, 0.62)";
-    rCtx.lineWidth = 1.6;
-    rCtx.beginPath();
-    rCtx.ellipse(W / 2, H / 2, 54, 70, 0, 0, Math.PI * 2);
-    rCtx.stroke();
-    rCtx.strokeStyle = "rgba(148, 163, 184, 0.45)";
-    rCtx.lineWidth = 1.1;
-    rCtx.beginPath();
-    rCtx.ellipse(W / 2 - 21, H / 2 - 14, 9, 4.5, 0, 0, Math.PI * 2);
-    rCtx.ellipse(W / 2 + 21, H / 2 - 14, 9, 4.5, 0, 0, Math.PI * 2);
-    rCtx.moveTo(W / 2, H / 2 - 12);
-    rCtx.lineTo(W / 2, H / 2 + 12);
-    rCtx.moveTo(W / 2 - 16, H / 2 + 32);
-    rCtx.quadraticCurveTo(W / 2, H / 2 + 37, W / 2 + 16, H / 2 + 32);
-    rCtx.stroke();
-
-    rCtx.fillStyle = "#cbd5e1";
-    rCtx.font = "10px monospace";
-    rCtx.fillText("INPUT_FRAME // RAW RGB", 12, 20);
-    rCtx.fillText("CAM_01 · 30FPS", W - 98, 20);
-
-    // 2. Forensic Layer (MTCNN Landmarks + Spatial Frequency Boundary Heatmap)
-    cCtx.fillStyle = "#060911";
-    cCtx.fillRect(0, 0, W, H);
-
-    // Simulated Grad-CAM boundary anomalies near ocular & jawline contours
-    const eye1 = cCtx.createRadialGradient(W / 2 - 21, H / 2 - 14, 2, W / 2 - 21, H / 2 - 14, 34);
-    eye1.addColorStop(0, "rgba(239, 68, 68, 0.78)");
-    eye1.addColorStop(0.5, "rgba(245, 158, 11, 0.35)");
-    eye1.addColorStop(1, "transparent");
-    cCtx.fillStyle = eye1;
-    cCtx.fillRect(0, 0, W, H);
-
-    const jaw = cCtx.createRadialGradient(W / 2 + 18, H / 2 + 32, 4, W / 2 + 18, H / 2 + 32, 42);
-    jaw.addColorStop(0, "rgba(239, 68, 68, 0.65)");
-    jaw.addColorStop(0.6, "rgba(16, 185, 129, 0.25)");
-    jaw.addColorStop(1, "transparent");
-    cCtx.fillStyle = jaw;
-    cCtx.fillRect(0, 0, W, H);
-
-    // MTCNN Bounding Box & Landmark Nodes
-    cCtx.strokeStyle = "#38bdf8";
-    cCtx.setLineDash([4, 4]);
-    cCtx.strokeRect(W / 2 - 64, H / 2 - 78, 128, 156);
-    cCtx.setLineDash([]);
-
-    const pts = [
-      [-21, -14], [21, -14], [0, 8], [-16, 32], [16, 32],
-      [-40, 0], [40, 0], [0, -48], [0, 58]
-    ];
-    cCtx.strokeStyle = "rgba(56, 189, 248, 0.55)";
-    cCtx.beginPath();
-    cCtx.moveTo(W / 2 - 21, H / 2 - 14);
-    cCtx.lineTo(W / 2 + 21, H / 2 - 14);
-    cCtx.lineTo(W / 2, H / 2 + 8);
-    cCtx.closePath();
-    cCtx.stroke();
-
-    cCtx.fillStyle = "#10b981";
-    for (const [dx, dy] of pts) {
-      cCtx.beginPath();
-      cCtx.arc(W / 2 + dx, H / 2 + dy, 2.6, 0, Math.PI * 2);
-      cCtx.fill();
-    }
-    cCtx.fillStyle = "#38bdf8";
-    cCtx.font = "10px monospace";
-    cCtx.fillText("MTCNN + GRAD-CAM // AUC 94.2%", 12, 20);
-  }
-
-  function updateSplit() {
-    const val = `${slider.value}%`;
-    slider.style.setProperty("--attr-min", slider.min);
-    slider.style.setProperty("--attr-max", slider.max);
-    slider.style.setProperty("--control-value", slider.value);
-    if (overlay) overlay.style.setProperty("--split", val);
-    if (divider) divider.style.setProperty("--split", val);
-    if (pctEl) pctEl.textContent = val;
-  }
-
-  drawForensicPair();
-  updateSplit();
-  slider.addEventListener("input", updateSplit);
+  };
+  bindSvg("solver-arch-svg", "solver-stage-readout");
+  bindSvg("deepfake-arch-svg", "deepfake-stage-readout");
 }
 
 /* 6. Interactive Skill-to-Project Synapse Explorer */
@@ -646,7 +390,7 @@ function initSkillSynapse() {
       chips.forEach((c) => c.classList.remove("active"));
 
       if (wasActive) {
-        if (readout) readout.textContent = "Click any skill pill to trace matching systems";
+        if (readout) readout.textContent = "Click any core technology pill to highlight matching systems";
         if (matchesBox) matchesBox.hidden = true;
         projectCards.forEach((card) => card.classList.remove("is-highlighted", "is-dimmed"));
         return;
@@ -655,7 +399,7 @@ function initSkillSynapse() {
       chip.classList.add("active");
       const skill = chip.dataset.skill;
       const connected = SKILL_CONNECTIONS[skill] || [];
-      if (readout) readout.textContent = `${skill} → ${connected.length} verified applications`;
+      if (readout) readout.textContent = `${skill} → ${connected.length} grounded references`;
       if (matchesBox) {
         matchesBox.hidden = false;
         matchesBox.innerHTML = "";
@@ -921,7 +665,7 @@ function initDialogsAndCmdk() {
     { label: "Jump to Telemetry & Stack", hint: "#credentials", run: () => document.getElementById("credentials")?.scrollIntoView() },
     { label: "Open Case Study: Solver-Standalone", hint: "brief", run: () => openProject("solver-standalone") },
     { label: "Open Case Study: QChat Gateway", hint: "brief", run: () => openProject("llm-gateway") },
-    { label: "Open Case Study: Deepfake Ablation", hint: "brief", run: () => openProject("deepfake-detection") },
+    { label: "Open Case Study: Deepfake Detection", hint: "brief", run: () => openProject("deepfake-detection") },
     { label: "View Interactive Resume", hint: "CV", run: () => resumeDialog?.showModal() },
     { label: "Toggle Light / Dark Theme", hint: "theme", run: () => document.getElementById("theme-toggle-btn")?.click() },
     { label: "Copy Email (anurag637@zohomail.in)", hint: "copy", run: () => navigator.clipboard?.writeText("anurag637@zohomail.in").then(() => showToast("Email copied")) }
@@ -974,18 +718,7 @@ function initDialogsAndCmdk() {
   });
 }
 
-/* 10. Marquee Toggle, Telemetry Loader & Inline Q&A / Contact */
-function initMarqueeControl() {
-  const btn = document.getElementById("marquee-toggle-btn");
-  const track = document.getElementById("marquee-track");
-  if (!btn || !track) return;
-  btn.addEventListener("click", () => {
-    const paused = track.classList.toggle("is-paused");
-    btn.textContent = paused ? "Play" : "Pause";
-    btn.setAttribute("aria-label", paused ? "Play scrolling stack strip" : "Pause scrolling stack strip");
-  });
-}
-
+/* 10. Telemetry Loader & Direct Contact */
 async function initVerifiedTelemetry() {
   try {
     const res = await fetch("stats.json", { cache: "no-store" });
@@ -1018,58 +751,33 @@ async function initVerifiedTelemetry() {
       if (heroGh && stats.github.public_repos) heroGh.textContent = String(stats.github.public_repos);
 
       const listEl = document.getElementById("gh-recent-repos");
-      if (listEl && Array.isArray(stats.github.recent_repos) && stats.github.recent_repos.length) {
-        listEl.innerHTML = "";
-        stats.github.recent_repos.slice(0, 4).forEach((repo) => {
-          const li = document.createElement("li");
-          const a = document.createElement("a");
-          a.href = repo.url;
-          a.target = "_blank";
-          a.rel = "noreferrer";
-          a.textContent = repo.name;
-          const meta = document.createElement("span");
-          meta.textContent = [repo.language, repo.updated_at].filter(Boolean).join(" · ");
-          li.append(a, meta);
-          listEl.appendChild(li);
-        });
+      const IGNORED_REPOS = new Set(["Quick-Bite", "devops-demo"]);
+      if (listEl && Array.isArray(stats.github.recent_repos)) {
+        const focused = stats.github.recent_repos.filter((r) => !IGNORED_REPOS.has(r.name));
+        if (focused.length) {
+          listEl.innerHTML = "";
+          focused.slice(0, 4).forEach((repo) => {
+            const li = document.createElement("li");
+            const a = document.createElement("a");
+            a.href = repo.url;
+            a.target = "_blank";
+            a.rel = "noreferrer";
+            a.textContent = repo.name;
+            const meta = document.createElement("span");
+            meta.textContent = [repo.language, repo.updated_at].filter(Boolean).join(" · ");
+            li.append(a, meta);
+            listEl.appendChild(li);
+          });
+        }
       }
     }
   } catch {}
 }
 
-function initContactAndQA() {
+function initContactForm() {
   const email = "anurag637@zohomail.in";
   [document.getElementById("hero-copy-email-btn"), document.getElementById("contact-copy-email-btn")].forEach((b) => {
     b?.addEventListener("click", () => navigator.clipboard?.writeText(email).then(() => showToast(`Copied ${email}`)));
-  });
-
-  const qaAnswer = document.getElementById("qa-answer");
-  const qaForm = document.getElementById("qa-form");
-  const qaInput = document.getElementById("qa-input");
-
-  function answerQuestion(raw) {
-    const q = raw.toLowerCase();
-    if (q.includes("intern") || q.includes("experience") || q.includes("work") || q.includes("man machine")) return QA_RESPONSES.internships;
-    if (q.includes("solver") || q.includes("flagship") || q.includes("ocr")) return QA_RESPONSES.solver;
-    if (q.includes("qchat") || q.includes("gateway") || q.includes("cache") || q.includes("llm")) return QA_RESPONSES.qchat;
-    if (q.includes("deepfake") || q.includes("vision") || q.includes("auc") || q.includes("cnn")) return QA_RESPONSES.deepfake;
-    if (q.includes("leetcode") || q.includes("dsa") || q.includes("problem")) return QA_RESPONSES.leetcode;
-    if (q.includes("college") || q.includes("edu") || q.includes("cgpa") || q.includes("kaggle")) return QA_RESPONSES.education;
-    return "Anurag is an AI &amp; ML Engineer (8.5 CGPA at K. R. Mangalam University, 1st Prize Kaggle HACK4) with 3 internships and deployed FastAPI/ML systems.";
-  }
-
-  document.querySelectorAll(".qa-chip").forEach((c) => {
-    c.addEventListener("click", () => {
-      if (qaAnswer && QA_RESPONSES[c.dataset.q]) qaAnswer.innerHTML = QA_RESPONSES[c.dataset.q];
-    });
-  });
-
-  qaForm?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const val = qaInput?.value.trim();
-    if (!val || !qaAnswer) return;
-    qaAnswer.innerHTML = answerQuestion(val);
-    qaInput.value = "";
   });
 
   const form = document.getElementById("contact-form");
@@ -1098,15 +806,12 @@ function initContactAndQA() {
 document.addEventListener("DOMContentLoaded", () => {
   init3DManifold();
   initProximitySpotlight();
-  initSolverPipelineStages();
-  initQChatCurve();
-  initDeepfakeForensicLens();
+  initPipelineStages();
   initSkillSynapse();
   initThemeToggle();
   initAdaptiveNavbar();
   initScrollspy();
   initDialogsAndCmdk();
-  initMarqueeControl();
   initVerifiedTelemetry();
-  initContactAndQA();
+  initContactForm();
 });

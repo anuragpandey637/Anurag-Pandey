@@ -17,21 +17,19 @@ AI & Machine Learning Engineer with hands-on experience in developing and deploy
 
 - **Live Render Cloud Deployment:** [screensolver-api.onrender.com](https://screensolver-api.onrender.com/)
 - **Repository:** [github.com/Anurag637/Solver-Standalone](https://github.com/Anurag637/Solver-Standalone)
-- **Architecture:** Asynchronous FastAPI microservice decoupling optical character recognition (OCR) and spatial feature extraction from generative reasoning pipelines.
-- **Latency (P99):** `<320ms end-to-end`
-- **Reliability:** `99.9% Cloud Uptime` with automated CORS and interactive OpenAPI / Swagger UI documentation.
+- **Architecture:** Asynchronous FastAPI microservice decoupling OCR and screen-capture preprocessing from multimodal visual reasoning behind OpenAPI / Swagger contracts.
 
 ---
 
-## ⚡ Production Systems Engineering Matrix
+## ⚡ Production Systems Architecture Matrix
 
-| Production System | Latency (P99) | Throughput / Accuracy | Architectural Decision & Impact |
+| System | Stack & Runtime | Deployment | Architecture Overview |
 | :--- | :--- | :--- | :--- |
-| [**Solver-Standalone**](https://github.com/Anurag637/Solver-Standalone) | **<320ms** end-to-end | **99.9% Uptime** (Render) | Decoupled asynchronous OCR extraction from generative reasoning pipeline; provides instant JSON response payloads for high-resolution screen inputs. |
-| [**LLM Inference Gateway**](https://github.com/Anurag637/QChat) | **42ms** (Cache) / **310ms** (LLM) | **850+ req/s** peak capacity | Implemented Redis semantic vector caching with cosine thresholding; reduced upstream API costs by **62%**. |
-| [**Deepfake Detection**](https://github.com/Anurag637/Deepfake-Detection) | **120ms** per frame | **94.2% AUC** on DFDC | Combined MTCNN face alignment with EfficientNet spatial backbone and temporal sequence tracking to detect subtle facial artifacts. |
-| [**Resume Screener**](https://github.com/Anurag637/Resume-Ranking) | **<180ms** per candidate | **Top-5 Cosine Match** | spaCy tokenization + dense embeddings; eliminated keyword-stuffing exploits and reduced recruiter screening time by **70%**. |
-| [**Spam Email Classifier**](https://github.com/Anurag637) | **<15ms** inference | **98.6% Accuracy** | Built during C-DAC Data Science Internship: TF-IDF feature extraction with Support Vector Machines & Logistic Regression; deployed Streamlit app. |
+| [**Solver-Standalone**](https://github.com/Anurag637/Solver-Standalone) | Python, FastAPI, Uvicorn ASGI | [Render Cloud](https://screensolver-api.onrender.com/) | Decoupled asynchronous OCR extraction and visual reasoning microservice with OpenAPI schemas & CORS support. |
+| [**QChat LLM Gateway**](https://github.com/Anurag637/QChat) | Python, FastAPI, Hugging Face Transformers | [Vercel](https://qchat-gateway.vercel.app/) | Complexity-aware LLM prompt router with request caching, model registry controls, and gateway monitoring. |
+| [**Deepfake Detection**](https://github.com/Anurag637/Deepfake-Detection) | Python, TensorFlow, OpenCV, FastAPI, Streamlit | GitHub Repo | CNN-based deepfake forensic pipeline trained & evaluated across DFDC and FaceForensics++ datasets. |
+| [**Resume Screening & Ranking**](https://github.com/Anurag637/Resume-Ranking) | Python, NLP, Scikit-learn | Microsoft & SAP TechSaksham | End-to-end NLP preprocessing, evaluation, and candidate ranking pipeline built during the Edunet Foundation internship. |
+| [**Spam Email Classifier**](https://github.com/Anurag637) | Python, NLP (TF-IDF), Logistic Regression, SVM, Streamlit | C-DAC Internship | Comparative Logistic Regression and SVM NLP spam classification models deployed in a live Streamlit web app. |
 
 ---
 
