@@ -1,10 +1,12 @@
 # 🌌 Anurag Pandey — AI & Machine Learning Engineer
 
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-Live%20Website-black?logo=vercel)](https://anurag-pandey.vercel.app/)
-[![Flagship API](https://img.shields.io/badge/Render-Flagship%20Solver%20API-46E3B7?logo=render)](https://screensolver-api.onrender.com/)
+[![QChat Gateway](https://img.shields.io/badge/Vercel-QChat%20Gateway-black?logo=vercel)](https://qchat-gateway.vercel.app/)
+[![Flagship API](https://img.shields.io/badge/Render-Solver%20API-46E3B7?logo=render)](https://screensolver-api.onrender.com/)
 [![GitHub Profile](https://img.shields.io/badge/GitHub-Anurag637-181717?logo=github)](https://github.com/Anurag637)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?logo=linkedin)](https://www.linkedin.com/in/anurag637/)
 [![LeetCode](https://img.shields.io/badge/LeetCode-Anurag637-FFA116?logo=leetcode)](https://leetcode.com/u/Anurag637/)
+[![Resume PDF](https://img.shields.io/badge/Resume-PDF-10B981)](./Anurag_Pandey_Resume.pdf)
 [![Email](https://img.shields.io/badge/Email-anurag637%40zohomail.in-0072C6?logo=mail.ru)](mailto:anurag637@zohomail.in)
 
 AI & Machine Learning Engineer with hands-on experience in developing and deploying AI/ML solutions using Python, NLP, Deep Learning, and LLM technologies. Experienced in building real-world applications involving LLM systems, deepfake detection, resume screening, and machine learning model development.

@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-12-02",
+  "github": {
+    "login": "Anurag637",
+    "public_repos": 36,
+    "html_url": "https://github.com/Anurag637",
+    "recent_repos": [
+      {
+        "name": "Quick-Bite",
+        "language": null,
+        "stars": 0,
+        "url": "https://github.com/Anurag637/Quick-Bite",
+        "updated_at": "2026-11-28"
+      },
+      {
+        "name": "Anurag637-AI-Based-Web-Application-Firewall",
+        "language": "HTML",
+        "stars": 0,
+        "url": "https://github.com/Anurag637/Anurag637-AI-Based-Web-Application-Firewall",
+        "updated_at": "2026-11-27"
+      },
+      {
+        "name": "cynbit-ai-architect",
+        "language": "Python",
+        "stars": 0,
+        "url": "https://github.com/Anurag637/cynbit-ai-architect",
+        "updated_at": "2026-10-20"
+      },
+      {
+        "name": "Solver-Standalone",
+        "language": null,
+        "stars": 0,
+        "url": "https://github.com/Anurag637/Solver-Standalone",
+        "updated_at": "2026-10-20"
+      },
+      {
+        "name": "devops-demo",
+        "language": "HTML",
+        "stars": 0,
+        "url": "https://github.com/Anurag637/devops-demo",
+        "updated_at": "2026-10-06"
+      },
+      {
+        "name": "QChat",
+        "language": "Python",
+        "stars": 1,
+        "url": "https://github.com/Anurag637/QChat",
+        "updated_at": "2026-10-01"
+      }
+    ]
+  },
+  "leetcode": {
+    "username": "Anurag637",
+    "ranking": 1245180,
+    "total": 145,
+    "easy": 73,
+    "medium": 64,
+    "hard": 8
+  }
+}

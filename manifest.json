@@ -1,11 +1,11 @@
 {
-  "name": "Anurag Pandey | Portfolio & Engineering Hub",
+  "name": "Anurag Pandey | AI & Machine Learning Engineer",
   "short_name": "Anurag Pandey",
-  "description": "AI & Machine Learning Engineer Portfolio showcasing 33+ projects, live applications, and engineering skills.",
-  "start_url": "./index.html",
+  "description": "Portfolio of Anurag Pandey — AI & Machine Learning Engineer specializing in LLM systems, Computer Vision, NLP, and FastAPI microservices.",
+  "start_url": "/",
   "display": "standalone",
-  "background_color": "#060913",
-  "theme_color": "#090e1c",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
   "icons": [
     {
       "src": "favicon.svg",
