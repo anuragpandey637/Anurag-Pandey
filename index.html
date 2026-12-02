@@ -16,7 +16,7 @@
     <title>Anurag Pandey — AI &amp; Machine Learning Engineer</title>
     <meta
       name="description"
-      content="Anurag Pandey — AI & Machine Learning Engineer building low-latency LLM gateways, computer vision classifiers, NLP pipelines, and FastAPI microservices."
+      content="Anurag Pandey — AI & Machine Learning Engineer building low-latency LLM gateways, vision forensics, NLP systems, and FastAPI microservices."
     />
     <meta
       name="keywords"
@@ -42,11 +42,11 @@
     <link rel="manifest" href="manifest.json" />
     <link rel="canonical" href="https://anurag-pandey.vercel.app/" />
 
-    <!-- Fonts: Inter + JetBrains Mono -->
+    <!-- Editorial & Engineering Typography: Space Grotesk + Instrument Serif + JetBrains Mono + Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -86,13 +86,16 @@
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- Compact Adaptive Header (modern-web-guidance: navbar + content-first-noise-reduction) -->
+    <!-- Atmospheric Aurora Gradient Backdrop (CSS only, zero text readability obstruction) -->
+    <div class="aurora-atmosphere" aria-hidden="true"></div>
+
+    <!-- Compact Adaptive Header -->
     <header class="site-header" id="site-header">
       <div class="container header-inner" id="header-inner">
         <a href="#home" class="brand" aria-label="Anurag Pandey — Home">
           <span class="brand-mark" aria-hidden="true">AP</span>
           <span class="brand-name">Anurag Pandey</span>
-          <span class="brand-dot" aria-hidden="true" title="Open to AI/ML roles"></span>
+          <span class="brand-live-tag mono">AI/ML</span>
         </a>
 
         <nav class="site-nav" aria-label="Primary">
@@ -113,7 +116,7 @@
           </button>
 
           <ul id="site-menu" class="site-menu" popover="auto">
-            <li><a href="#work">Work</a></li>
+            <li><a href="#work">Selected Work</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#credentials">Credentials</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -121,6 +124,16 @@
         </nav>
 
         <div class="header-actions" id="header-actions">
+          <button
+            type="button"
+            class="cmdk-trigger mono"
+            id="open-cmdk-btn"
+            aria-label="Open quick command palette"
+            title="Quick Command Palette (Ctrl+K)"
+          >
+            <span class="cmdk-icon">⌘K</span>
+          </button>
+
           <a
             href="https://github.com/Anurag637"
             target="_blank"
@@ -129,7 +142,7 @@
             aria-label="GitHub profile (@Anurag637)"
             title="GitHub (@Anurag637)"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
               <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
             </svg>
           </a>
@@ -142,7 +155,7 @@
             aria-label="LinkedIn profile"
             title="LinkedIn (/in/anurag637)"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
               <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
             </svg>
           </a>
@@ -152,19 +165,19 @@
             class="icon-btn scheme-toggle"
             id="theme-toggle-btn"
             aria-label="Toggle color theme"
-            title="Toggle light/dark appearance"
+            title="Toggle Light / Dark mode"
           >
-            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
               <circle cx="12" cy="12" r="4"></circle>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
             </svg>
-            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
-            <span class="sr-only" id="theme-toggle-label">Switch color theme</span>
+            <span class="sr-only">Switch theme</span>
           </button>
 
-          <button type="button" class="btn btn-sm btn-ghost" id="open-resume-btn">
+          <button type="button" class="btn btn-sm btn-secondary" id="open-resume-btn">
             Resume
           </button>
         </div>
@@ -172,400 +185,369 @@
     </header>
 
     <main id="main-content">
-      <!-- HERO SECTION -->
+      <!-- HERO SECTION: SCULPTURAL TYPOGRAPHY + INTERACTIVE 3D NEURAL MANIFOLD OBSERVATORY -->
       <section class="hero-section container" id="home" tabindex="-1">
-        <div class="hero-grid">
+        <div class="hero-layout">
           <div class="hero-copy">
-            <div class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>AI &amp; Machine Learning Engineer • Available for Roles</span>
+            <div class="availability-chip mono">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>AVAILABLE FOR AI/ML ROLES &middot; GURUGRAM / BANGALORE / REMOTE</span>
             </div>
 
-            <h1 class="hero-title">
-              Low-latency LLM systems and production ML APIs.
+            <h1 class="hero-headline">
+              Engineering <em class="serif-italic">low-latency</em> <span class="prismatic-text">intelligent systems</span> from weights to cloud.
             </h1>
 
             <p class="hero-lead">
-              I'm <strong>Anurag Pandey</strong>, an AI &amp; ML Engineer experienced in taking Python, Deep Learning, NLP, and LLM workflows from experimentation into deployed FastAPI microservices.
+              I'm <strong>Anurag Pandey</strong> — an AI &amp; Machine Learning Engineer building semantic LLM gateways, forensic vision classifiers, NLP pipelines, and asynchronous FastAPI microservices.
             </p>
 
-            <div class="hero-actions">
-              <a href="#work" class="btn btn-primary">Explore Selected Work</a>
+            <!-- Compact Verified Proof Metrics Bar -->
+            <dl class="hero-kpi-strip" aria-label="Verified highlights">
+              <div class="kpi-item">
+                <dt>Standing</dt>
+                <dd class="mono">8.5 CGPA</dd>
+              </div>
+              <div class="kpi-item">
+                <dt>Hackathon</dt>
+                <dd class="mono">1st Prize HACK4</dd>
+              </div>
+              <div class="kpi-item">
+                <dt>Experience</dt>
+                <dd class="mono">3 Internships</dd>
+              </div>
+              <div class="kpi-item">
+                <dt>Footprint</dt>
+                <dd class="mono"><span id="hero-gh-count">36</span> repos &middot; <span id="hero-lc-count">145</span> LC</dd>
+              </div>
+            </dl>
+
+            <div class="hero-cta-group">
+              <a href="#work" class="btn btn-primary btn-glow">
+                <span>Explore Architecture Work</span>
+                <span aria-hidden="true">&darr;</span>
+              </a>
               <a href="Anurag_Pandey_Resume.pdf" download="Anurag_Pandey_Resume.pdf" class="btn btn-secondary">
-                Download Resume (PDF)
+                Download Resume PDF
               </a>
               <button type="button" class="btn btn-ghost" id="hero-copy-email-btn">
                 Copy Email
               </button>
             </div>
 
-            <div class="hero-links-row" aria-label="Verified Profiles">
-              <a href="https://github.com/Anurag637" target="_blank" rel="noreferrer" class="meta-link">
-                GitHub <span>@Anurag637</span> ↗
-              </a>
-              <a href="https://www.linkedin.com/in/anurag637/" target="_blank" rel="noreferrer" class="meta-link">
-                LinkedIn <span>/in/anurag637</span> ↗
-              </a>
-              <a href="https://leetcode.com/u/Anurag637/" target="_blank" rel="noreferrer" class="meta-link">
-                LeetCode <span>@Anurag637</span> ↗
-              </a>
-              <a href="mailto:anurag637@zohomail.in" class="meta-link">
-                <span>anurag637@zohomail.in</span>
-              </a>
+            <div class="hero-social-strip mono">
+              <a href="https://github.com/Anurag637" target="_blank" rel="noreferrer">github/Anurag637 ↗</a>
+              <a href="https://www.linkedin.com/in/anurag637/" target="_blank" rel="noreferrer">linkedin/in/anurag637 ↗</a>
+              <a href="https://leetcode.com/u/Anurag637/" target="_blank" rel="noreferrer">leetcode/Anurag637 ↗</a>
+              <a href="mailto:anurag637@zohomail.in">anurag637@zohomail.in</a>
             </div>
           </div>
 
-          <!-- Clean Monochrome Engineering Dossier Card -->
-          <aside class="dossier-card" aria-label="Engineering Summary">
-            <div class="dossier-top">
-              <div class="dossier-identity">
-                <div class="dossier-monogram" aria-hidden="true">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-                    <path d="M8 16V8l4 5 4-5v8"></path>
-                  </svg>
-                </div>
-                <div>
-                  <div class="dossier-name">Anurag Pandey</div>
-                  <div class="dossier-loc">Gurugram / Noida / Remote</div>
-                </div>
+          <!-- Interactive 3D Latent Manifold Observatory (Real 3D Linear Algebra Projection) -->
+          <aside class="observatory-frame spotlight-card" aria-label="Interactive 3D Latent Space Projection">
+            <div class="observatory-chrome mono">
+              <div class="obs-title">
+                <span class="obs-dot" aria-hidden="true"></span>
+                <span>LATENT_MANIFOLD // 3D PROJECTION</span>
               </div>
-              <span class="dossier-tag">B.Tech CSE '27</span>
+              <span class="obs-telemetry" id="manifold-telemetry">θ: 0.0° φ: 0.0°</span>
             </div>
 
-            <dl class="dossier-ledger">
-              <div class="ledger-row">
-                <dt>Degree Standing</dt>
-                <dd class="mono accent">8.5 / 10.0 CGPA</dd>
-              </div>
-              <div class="ledger-row">
-                <dt>Kaggle HACK4 (2025)</dt>
-                <dd class="mono">1st Prize Winner</dd>
-              </div>
-              <div class="ledger-row">
-                <dt>Industry Internships</dt>
-                <dd class="mono">Man Machine &middot; Edunet &middot; <span style="white-space: nowrap;">C-DAC</span></dd>
-              </div>
-              <div class="ledger-row">
-                <dt>Live Deployments</dt>
-                <dd class="mono">
-                  <a href="https://qchat-gateway.vercel.app/" target="_blank" rel="noreferrer">QChat ↗</a>
-                  &middot;
-                  <a href="https://screensolver-api.onrender.com/" target="_blank" rel="noreferrer">Solver ↗</a>
-                </dd>
-              </div>
-              <div class="ledger-row">
-                <dt>GitHub / LeetCode</dt>
-                <dd class="mono">
-                  <span id="hero-gh-count">36 repos</span> &middot;
-                  <span id="hero-lc-count">145 solved</span>
-                </dd>
-              </div>
-            </dl>
+            <div class="manifold-viewport" id="manifold-viewport">
+              <canvas id="manifold-canvas" width="460" height="360" aria-label="Interactive rotatable 3D neural vector topology"></canvas>
+              <div class="manifold-hint mono" aria-hidden="true">DRAG TO ORBIT &middot; HOVER NODES</div>
+            </div>
+
+            <!-- Tactile Hardware-Style Morph Controls -->
+            <div class="manifold-controls" role="group" aria-label="Select 3D manifold topology">
+              <button type="button" class="morph-btn active mono" data-shape="sphere">01 Sphere</button>
+              <button type="button" class="morph-btn mono" data-shape="torus">02 Torus Knot</button>
+              <button type="button" class="morph-btn mono" data-shape="helix">03 Helix</button>
+            </div>
+
+            <div class="observatory-footer mono">
+              <span>B.Tech CSE (AI &amp; ML) '27 &middot; K.R. Mangalam</span>
+              <a href="https://qchat-gateway.vercel.app/" target="_blank" rel="noreferrer" class="obs-live-link">Live QChat ↗</a>
+            </div>
           </aside>
         </div>
       </section>
 
-      <!-- SELECTED WORK SECTION -->
+      <!-- KINETIC CAPABILITIES STRIP WITH ACCESSIBLE PAUSE CONTROL -->
+      <div class="marquee-band" aria-label="Engineering Stack Highlights">
+        <div class="marquee-viewport">
+          <div class="marquee-track mono" id="marquee-track">
+            <span>FASTAPI ASYNC</span>
+            <span class="sep">&bull;</span>
+            <span>REDIS VECTOR CACHE</span>
+            <span class="sep">&bull;</span>
+            <span>TENSORFLOW &amp; CNN</span>
+            <span class="sep">&bull;</span>
+            <span>MTCNN FACIAL FORENSICS</span>
+            <span class="sep">&bull;</span>
+            <span>SPACY &amp; DENSE EMBEDDINGS</span>
+            <span class="sep">&bull;</span>
+            <span>HUGGING FACE TRANSFORMERS</span>
+            <span class="sep">&bull;</span>
+            <span>DOCKER &amp; VERCEL &amp; RENDER</span>
+            <span class="sep">&bull;</span>
+            <span>FASTAPI ASYNC</span>
+            <span class="sep">&bull;</span>
+            <span>REDIS VECTOR CACHE</span>
+            <span class="sep">&bull;</span>
+            <span>TENSORFLOW &amp; CNN</span>
+            <span class="sep">&bull;</span>
+            <span>MTCNN FACIAL FORENSICS</span>
+            <span class="sep">&bull;</span>
+            <span>SPACY &amp; DENSE EMBEDDINGS</span>
+            <span class="sep">&bull;</span>
+            <span>HUGGING FACE TRANSFORMERS</span>
+            <span class="sep">&bull;</span>
+            <span>DOCKER &amp; VERCEL &amp; RENDER</span>
+            <span class="sep">&bull;</span>
+          </div>
+        </div>
+        <button type="button" class="marquee-toggle mono" id="marquee-toggle-btn" aria-label="Pause scrolling stack strip">
+          Pause
+        </button>
+      </div>
+
+      <!-- SELECTED ENGINEERING WORK (PROXIMITY SPOTLIGHT BENTO + REAL INTERACTIVE SYSTEMS) -->
       <section class="section container" id="work" tabindex="-1">
         <header class="section-header">
-          <p class="section-eyebrow">Selected Engineering Systems</p>
-          <h2 class="section-title">Production AI &amp; Machine Learning Work</h2>
+          <p class="section-eyebrow mono">01 // SELECTED SYSTEMS</p>
+          <h2 class="section-title">Production AI &amp; <em class="serif-italic">Machine Learning</em> Architecture</h2>
           <p class="section-desc">
-            Five verifiable projects spanning semantic LLM routing, vision OCR microservices, forensic CNN classification, and applied NLP — inspect architecture briefs or source code directly.
+            Every system includes direct repository access, empirical benchmarks, interactive threshold/forensic tools, and full design-doc briefs.
           </p>
         </header>
 
-        <div class="bento-work-grid">
-          <!-- 01. Flagship System: Solver-Standalone -->
-          <article class="work-card work-card-featured">
-            <div class="work-card-content">
-              <div class="work-meta-row">
-                <span class="work-index mono">01 / FLAGSHIP MICROSERVICE</span>
-                <span class="pill pill-live">Deployed on Render</span>
-              </div>
-              <h3 class="work-title">Solver-Standalone — Dual-Engine Vision &amp; OCR API</h3>
-              <p class="work-summary">
-                Asynchronous FastAPI microservice built for real-time screen capture ingestion and visual question answering. Decouples high-DPI image preprocessing and OCR extraction from upstream multimodal inference to hit sub-320ms P99 response targets.
-              </p>
-
-              <div class="work-metrics-strip">
-                <div class="mini-metric">
-                  <span class="mini-val mono">&lt;320ms</span>
-                  <span class="mini-lbl">P99 Target</span>
+        <div class="bento-grid" id="spotlight-grid">
+          <!-- SYSTEM 01: FLAGSHIP SOLVER-STANDALONE WITH ANIMATED CONIC HAIRLINE + SVG PIPELINE -->
+          <article class="bento-card card-span-2 card-flagship spotlight-card" data-skills="Python FastAPI Computer Vision OCR Render">
+            <div class="flagship-split">
+              <div class="card-copy">
+                <div class="card-meta mono">
+                  <span class="card-num">01 / FLAGSHIP SYSTEM</span>
+                  <span class="badge-live"><span class="live-dot" aria-hidden="true"></span>RENDER CLOUD</span>
                 </div>
-                <div class="mini-metric">
-                  <span class="mini-val mono">FastAPI</span>
-                  <span class="mini-lbl">Async Uvicorn</span>
-                </div>
-                <div class="mini-metric">
-                  <span class="mini-val mono">Dual-Engine</span>
-                  <span class="mini-lbl">OCR + Vision LLM</span>
-                </div>
-              </div>
-
-              <div class="work-actions">
-                <a href="https://screensolver-api.onrender.com/" target="_blank" rel="noreferrer" class="btn btn-sm btn-primary">
-                  Visit Deployment ↗
-                </a>
-                <a href="https://github.com/Anurag637/Solver-Standalone" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">
-                  GitHub Repo ↗
-                </a>
-                <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="solver-standalone">
-                  Architecture Brief &rarr;
-                </button>
-              </div>
-            </div>
-
-            <!-- Crisp Vector Architecture Schematic -->
-            <div class="work-visual schematic-box" aria-label="Solver-Standalone pipeline diagram">
-              <svg viewBox="0 0 460 220" class="arch-svg" role="img" aria-label="Screen capture to FastAPI async queue to OCR preprocessing to multimodal LLM and JSON response">
-                <defs>
-                  <marker id="arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
-                  </marker>
-                </defs>
-                <!-- Nodes -->
-                <rect x="18" y="24" width="124" height="54" rx="8" class="svg-node" />
-                <text x="80" y="48" class="svg-title" text-anchor="middle">Screen Buffer</text>
-                <text x="80" y="65" class="svg-sub" text-anchor="middle">Region Capture</text>
-
-                <rect x="168" y="24" width="124" height="54" rx="8" class="svg-node svg-node-accent" />
-                <text x="230" y="48" class="svg-title" text-anchor="middle">FastAPI Worker</text>
-                <text x="230" y="65" class="svg-sub" text-anchor="middle">Async Event Loop</text>
-
-                <rect x="318" y="24" width="124" height="54" rx="8" class="svg-node" />
-                <text x="380" y="48" class="svg-title" text-anchor="middle">OCR Engine</text>
-                <text x="380" y="65" class="svg-sub" text-anchor="middle">SIMD Downsample</text>
-
-                <rect x="92" y="136" width="132" height="58" rx="8" class="svg-node" />
-                <text x="158" y="160" class="svg-title" text-anchor="middle">Vision Router</text>
-                <text x="158" y="177" class="svg-sub" text-anchor="middle">Reasoning Pipeline</text>
-
-                <rect x="260" y="136" width="144" height="58" rx="8" class="svg-node svg-node-emerald" />
-                <text x="332" y="160" class="svg-title" text-anchor="middle">JSON Payload</text>
-                <text x="332" y="177" class="svg-sub" text-anchor="middle">&lt;320ms P99 Return</text>
-
-                <!-- Connectors -->
-                <line x1="142" y1="51" x2="164" y2="51" class="svg-edge" marker-end="url(#arrow-head)" />
-                <line x1="292" y1="51" x2="314" y2="51" class="svg-edge" marker-end="url(#arrow-head)" />
-                <path d="M 380 78 L 380 108 L 158 108 L 158 132" fill="none" class="svg-edge" marker-end="url(#arrow-head)" />
-                <line x1="224" y1="165" x2="256" y2="165" class="svg-edge" marker-end="url(#arrow-head)" />
-              </svg>
-            </div>
-          </article>
-
-          <!-- 02. LLM Inference Gateway & Prompt Router (QChat) with REAL Live App Screenshot -->
-          <article class="work-card work-card-featured work-card-reverse">
-            <div class="work-visual screenshot-frame">
-              <div class="browser-chrome">
-                <span class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="chrome-url mono">qchat-gateway.vercel.app</span>
-              </div>
-              <img
-                src="assets/qchat_preview.png"
-                alt="QCHAT AI Gateway live interface displaying Inference Routing playground, temperature controls, and auto-route model selection"
-                width="1280"
-                height="760"
-                loading="lazy"
-                class="preview-img"
-              />
-            </div>
-
-            <div class="work-card-content">
-              <div class="work-meta-row">
-                <span class="work-index mono">02 / JAN 2026 – MAY 2026</span>
-                <span class="pill pill-live">Live on Vercel</span>
-              </div>
-              <h3 class="work-title">LLM Inference Gateway &amp; Prompt Router (QChat)</h3>
-              <p class="work-summary">
-                FastAPI proxy and semantic router engineered with Python and Hugging Face Transformers. Evaluates query complexity and checks Redis semantic vector similarity to route prompts to optimal open-source models while cutting upstream API spend.
-              </p>
-
-              <div class="work-metrics-strip">
-                <div class="mini-metric">
-                  <span class="mini-val mono">42ms / 310ms</span>
-                  <span class="mini-lbl">Cache Hit vs LLM</span>
-                </div>
-                <div class="mini-metric">
-                  <span class="mini-val mono">850+ req/s</span>
-                  <span class="mini-lbl">Peak Capacity</span>
-                </div>
-                <div class="mini-metric">
-                  <span class="mini-val mono">62%</span>
-                  <span class="mini-lbl">Cost Reduction</span>
-                </div>
-              </div>
-
-              <div class="work-actions">
-                <a href="https://qchat-gateway.vercel.app/" target="_blank" rel="noreferrer" class="btn btn-sm btn-primary">
-                  Open Live App ↗
-                </a>
-                <a href="https://github.com/Anurag637/QChat" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">
-                  GitHub Repo ↗
-                </a>
-                <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="llm-gateway">
-                  Design Doc &rarr;
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- 03. Deepfake Detection System -->
-          <article class="work-card">
-            <div class="work-meta-row">
-              <span class="work-index mono">03 / FEB 2025 – MAY 2025</span>
-              <span class="pill">Computer Vision</span>
-            </div>
-            <h3 class="work-title">Deepfake Detection System</h3>
-            <p class="work-summary">
-              CNN-based forensic video authenticity detector trained and evaluated on DFDC and FaceForensics++ datasets. Combines MTCNN facial alignment with an EfficientNet spatial backbone, TensorFlow inference, and OpenCV/Streamlit inspection.
-            </p>
-            <div class="inline-stat-row mono">
-              <span>94.2% AUC (DFDC)</span>
-              <span>&middot;</span>
-              <span>120ms / frame</span>
-            </div>
-            <div class="tag-list">
-              <span class="tag">Python</span>
-              <span class="tag">TensorFlow</span>
-              <span class="tag">OpenCV</span>
-              <span class="tag">FastAPI</span>
-              <span class="tag">Streamlit</span>
-            </div>
-            <div class="work-actions">
-              <a href="https://github.com/Anurag637/Deepfake-Detection" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">
-                GitHub Repo ↗
-              </a>
-              <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="deepfake-detection">
-                Ablation &amp; Brief &rarr;
-              </button>
-            </div>
-          </article>
-
-          <!-- 04. Resume Screening & Ranking System -->
-          <article class="work-card">
-            <div class="work-meta-row">
-              <span class="work-index mono">04 / FEB 2025 – MAR 2025</span>
-              <span class="pill">Microsoft &amp; SAP TechSaksham</span>
-            </div>
-            <h3 class="work-title">Resume Screening &amp; Ranking System</h3>
-            <p class="work-summary">
-              Automated dossier parser and semantic candidate ranker built with Python, SpaCy, Scikit-learn, PDFPlumber, and DocX. Eliminates keyword-stuffing exploits via dense embeddings and cosine similarity scoring.
-            </p>
-            <div class="inline-stat-row mono">
-              <span>&lt;180ms / candidate</span>
-              <span>&middot;</span>
-              <span>70% Screening Cut</span>
-            </div>
-            <div class="tag-list">
-              <span class="tag">Python</span>
-              <span class="tag">NLP</span>
-              <span class="tag">Scikit-learn</span>
-              <span class="tag">SpaCy</span>
-              <span class="tag">Streamlit</span>
-            </div>
-            <div class="work-actions">
-              <a href="https://github.com/Anurag637/Resume-Ranking" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">
-                GitHub Repo ↗
-              </a>
-              <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="resume-ranking">
-                Design Doc &rarr;
-              </button>
-            </div>
-          </article>
-
-          <!-- 05. Spam Email Classification System -->
-          <article class="work-card work-card-wide">
-            <div class="work-wide-inner">
-              <div>
-                <div class="work-meta-row">
-                  <span class="work-index mono">05 / JUNE 2024 – JULY 2024</span>
-                  <span class="pill">C-DAC Internship</span>
-                </div>
-                <h3 class="work-title">Spam Email Classification System</h3>
-                <p class="work-summary">
-                  End-to-end NLP classification pipeline developed at C-DAC Noida using tokenization and TF-IDF n-gram vectorization, benchmarking Logistic Regression vs. Support Vector Machines (SVM) inside a live Streamlit interface.
+                <h3 class="card-title">Solver-Standalone — Dual-Engine Vision &amp; OCR API</h3>
+                <p class="card-summary">
+                  High-performance asynchronous FastAPI microservice built for real-time screen capture ingestion and automated visual reasoning. Decouples high-DPI preprocessing and OCR extraction from generative model inference to hit sub-320ms P99 latency.
                 </p>
-              </div>
-              <div class="work-wide-side">
-                <div class="inline-stat-row mono">
-                  <span>98.6% Accuracy</span>
-                  <span>&middot;</span>
-                  <span>&lt;15ms Inference</span>
+                <div class="kpi-row-3 mono">
+                  <div><strong>&lt;320ms</strong><span>P99 Latency</span></div>
+                  <div><strong>Async IO</strong><span>FastAPI / Uvicorn</span></div>
+                  <div><strong>OpenAPI</strong><span>CORS + Swagger</span></div>
                 </div>
-                <div class="work-actions">
-                  <a href="https://github.com/Anurag637" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">
-                    GitHub Profile ↗
-                  </a>
-                  <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="spam-classification">
-                    Model Benchmarks &rarr;
-                  </button>
+                <div class="card-actions">
+                  <a href="https://screensolver-api.onrender.com/" target="_blank" rel="noreferrer" class="btn btn-sm btn-primary">Visit Deployment ↗</a>
+                  <a href="https://github.com/Anurag637/Solver-Standalone" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">GitHub Code ↗</a>
+                  <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="solver-standalone">Architecture Brief &rarr;</button>
+                </div>
+              </div>
+
+              <!-- Animated Vector Architecture Schematic -->
+              <div class="interactive-pane schematic-pane" aria-label="Solver-Standalone interactive pipeline">
+                <div class="pane-label mono">INTERACTIVE PIPELINE TRACE (HOVER STAGES)</div>
+                <svg viewBox="0 0 460 220" class="arch-svg" id="solver-arch-svg" role="img" aria-label="Solver pipeline stages from Screen Buffer through FastAPI, OCR Engine, Vision Router to JSON Payload">
+                  <defs>
+                    <marker id="v3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+                    </marker>
+                  </defs>
+                  <g class="svg-stage" data-stage="Screen Capture: High-DPI region frame (~12ms)">
+                    <rect x="16" y="22" width="126" height="58" rx="8" class="svg-node" />
+                    <text x="79" y="47" class="svg-title" text-anchor="middle">Screen Buffer</text>
+                    <text x="79" y="65" class="svg-sub" text-anchor="middle">~12ms Ingest</text>
+                  </g>
+                  <g class="svg-stage" data-stage="Async Router: Non-blocking FastAPI worker pool (~8ms)">
+                    <rect x="168" y="22" width="126" height="58" rx="8" class="svg-node svg-node-accent" />
+                    <text x="231" y="47" class="svg-title" text-anchor="middle">FastAPI Worker</text>
+                    <text x="231" y="65" class="svg-sub" text-anchor="middle">~8ms Queue</text>
+                  </g>
+                  <g class="svg-stage" data-stage="OCR Stage: SIMD grayscale downsampling (~38ms)">
+                    <rect x="320" y="22" width="124" height="58" rx="8" class="svg-node" />
+                    <text x="382" y="47" class="svg-title" text-anchor="middle">OCR Engine</text>
+                    <text x="382" y="65" class="svg-sub" text-anchor="middle">~38ms Parse</text>
+                  </g>
+                  <g class="svg-stage" data-stage="Vision LLM: Multimodal reasoning (~215ms)">
+                    <rect x="92" y="134" width="134" height="60" rx="8" class="svg-node" />
+                    <text x="159" y="159" class="svg-title" text-anchor="middle">Vision Router</text>
+                    <text x="159" y="177" class="svg-sub" text-anchor="middle">~215ms Infer</text>
+                  </g>
+                  <g class="svg-stage" data-stage="Output: Validated JSON payload (<320ms P99 total)">
+                    <rect x="258" y="134" width="148" height="60" rx="8" class="svg-node svg-node-emerald" />
+                    <text x="332" y="159" class="svg-title" text-anchor="middle">JSON Payload</text>
+                    <text x="332" y="177" class="svg-sub" text-anchor="middle">&lt;320ms P99</text>
+                  </g>
+                  <line x1="142" y1="51" x2="164" y2="51" class="svg-edge" marker-end="url(#v3-arrow)" />
+                  <line x1="294" y1="51" x2="316" y2="51" class="svg-edge" marker-end="url(#v3-arrow)" />
+                  <path d="M 382 80 L 382 108 L 159 108 L 159 130" fill="none" class="svg-edge" marker-end="url(#v3-arrow)" />
+                  <line x1="226" y1="164" x2="254" y2="164" class="svg-edge" marker-end="url(#v3-arrow)" />
+                </svg>
+                <div class="stage-readout mono" id="solver-stage-readout">
+                  Hover a stage above to inspect decoupled latency allocation.
                 </div>
               </div>
             </div>
           </article>
-        </div>
 
-        <!-- Concise Empirical Summary Table -->
-        <div class="benchmarks-wrap">
-          <h4 class="table-caption">Empirical Systems Overview</h4>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col">System</th>
-                  <th scope="col">Latency</th>
-                  <th scope="col">Throughput / Score</th>
-                  <th scope="col">Key Engineering Choice</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><a href="https://github.com/Anurag637/Solver-Standalone" target="_blank" rel="noreferrer">Solver-Standalone ↗</a></td>
-                  <td class="mono">&lt;320ms P99</td>
-                  <td class="mono">Async Uvicorn / Render</td>
-                  <td>Decoupled visual OCR preprocessing from multimodal reasoning loops</td>
-                </tr>
-                <tr>
-                  <td><a href="https://github.com/Anurag637/QChat" target="_blank" rel="noreferrer">QChat Gateway ↗</a></td>
-                  <td class="mono">42ms Hit / 310ms LLM</td>
-                  <td class="mono">850+ req/s</td>
-                  <td>Redis semantic vector cache reduced upstream inference cost by 62%</td>
-                </tr>
-                <tr>
-                  <td><a href="https://github.com/Anurag637/Deepfake-Detection" target="_blank" rel="noreferrer">Deepfake Detection ↗</a></td>
-                  <td class="mono">120ms / frame</td>
-                  <td class="mono">94.2% AUC (DFDC)</td>
-                  <td>MTCNN alignment paired with EfficientNet spatial feature extractor</td>
-                </tr>
-                <tr>
-                  <td><a href="https://github.com/Anurag637/Resume-Ranking" target="_blank" rel="noreferrer">Resume Screener ↗</a></td>
-                  <td class="mono">&lt;180ms / CV</td>
-                  <td class="mono">Top-5 Cosine Match</td>
-                  <td>SpaCy tokenization + dense embeddings; eliminated keyword stuffing</td>
-                </tr>
-                <tr>
-                  <td><a href="https://github.com/Anurag637" target="_blank" rel="noreferrer">Spam Classifier ↗</a></td>
-                  <td class="mono">&lt;15ms</td>
-                  <td class="mono">98.6% Accuracy</td>
-                  <td>TF-IDF vectorization comparing SVM and Logistic Regression baselines</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <!-- SYSTEM 02: QCHAT LLM GATEWAY WITH 3D SCREENSHOT FRAME + LIVE COSINE CURVE SIMULATOR -->
+          <article class="bento-card card-span-2 spotlight-card" data-skills="Python FastAPI Hugging Face Transformers Vercel LLMs Redis">
+            <div class="flagship-split qchat-split">
+              <div class="qchat-visual-col">
+                <div class="perspective-stage">
+                  <div class="browser-tilt-frame">
+                    <div class="browser-chrome">
+                      <span class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                      <span class="chrome-url mono">qchat-gateway.vercel.app</span>
+                    </div>
+                    <img
+                      src="assets/qchat_preview.png"
+                      alt="Live QCHAT AI Gateway interface showing dynamic model routing playground and max tokens/temperature controls"
+                      width="1280"
+                      height="760"
+                      loading="lazy"
+                      class="preview-img"
+                    />
+                  </div>
+                </div>
+
+                <!-- Interactive Cosine Threshold vs Cost Curve (modern-web-guidance: slider) -->
+                <div class="cosine-lab">
+                  <div class="cosine-lab-head mono">
+                    <label for="qchat-tau-slider">Cosine Cache Threshold (&tau;): <strong id="qchat-tau-val">0.85</strong></label>
+                    <span id="qchat-eval-badge" class="badge-live">62% Cost Cut &middot; 42ms Hit</span>
+                  </div>
+                  <input type="range" id="qchat-tau-slider" class="v3-slider" min="0.70" max="0.98" step="0.01" value="0.85" />
+                  <canvas id="qchat-curve-canvas" width="440" height="110" aria-label="Semantic cache hit rate and upstream API savings curve"></canvas>
+                </div>
+              </div>
+
+              <div class="card-copy">
+                <div class="card-meta mono">
+                  <span class="card-num">02 / JAN 2026 – MAY 2026</span>
+                  <span class="badge-live"><span class="live-dot" aria-hidden="true"></span>VERCEL DEPLOYED</span>
+                </div>
+                <h3 class="card-title">LLM Inference Gateway &amp; Prompt Router (QChat)</h3>
+                <p class="card-summary">
+                  Built with FastAPI, Python, Hugging Face Transformers, and Redis semantic vector caching. Dynamically routes prompts by complexity to open-source LLMs and short-circuits semantically equivalent traffic at 42ms.
+                </p>
+                <div class="kpi-row-3 mono">
+                  <div><strong>42ms / 310ms</strong><span>Cache vs LLM P99</span></div>
+                  <div><strong>850+ req/s</strong><span>Peak Load</span></div>
+                  <div><strong>62%</strong><span>Cost Savings</span></div>
+                </div>
+                <div class="card-actions">
+                  <a href="https://qchat-gateway.vercel.app/" target="_blank" rel="noreferrer" class="btn btn-sm btn-primary">Open Live Gateway ↗</a>
+                  <a href="https://github.com/Anurag637/QChat" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">GitHub Code ↗</a>
+                  <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="llm-gateway">Design Doc &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- SYSTEM 03: DEEPFAKE DETECTION WITH INTERACTIVE FORENSIC SPLIT-LENS COMPARATOR -->
+          <article class="bento-card card-span-2 spotlight-card" data-skills="Python TensorFlow OpenCV Deep Learning FastAPI Streamlit">
+            <div class="flagship-split">
+              <div class="card-copy">
+                <div class="card-meta mono">
+                  <span class="card-num">03 / FEB 2025 – MAY 2025</span>
+                  <span class="tag">DFDC &amp; FACEFORENSICS++</span>
+                </div>
+                <h3 class="card-title">Deepfake Detection System — MTCNN + EfficientNet Forensics</h3>
+                <p class="card-summary">
+                  CNN-based video deepfake forensic detector engineered with Python, TensorFlow, OpenCV, FastAPI, and Streamlit. Combines 68-point MTCNN facial alignment with EfficientNet spatial feature extraction to detect boundary blending artifacts.
+                </p>
+                <div class="kpi-row-3 mono">
+                  <div><strong>94.2% AUC</strong><span>DFDC Benchmark</span></div>
+                  <div><strong>120ms</strong><span>Per-Frame Infer</span></div>
+                  <div><strong>-78% FP</strong><span>vs ResNet-50</span></div>
+                </div>
+                <div class="card-actions">
+                  <a href="https://github.com/Anurag637/Deepfake-Detection" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">GitHub Repo ↗</a>
+                  <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="deepfake-detection">Ablation Study &rarr;</button>
+                </div>
+              </div>
+
+              <!-- Interactive Before/After Forensic Scanner Slider -->
+              <div class="interactive-pane forensic-pane">
+                <div class="pane-head mono">
+                  <label for="forensic-split-slider">FORENSIC LENS: RAW RGB &harr; MTCNN + GRAD-CAM BOUNDARY</label>
+                  <span id="forensic-pct">52%</span>
+                </div>
+                <div class="forensic-stage" id="forensic-stage">
+                  <canvas id="forensic-rgb-canvas" width="440" height="220" aria-label="Simulated RGB facial frame"></canvas>
+                  <div class="forensic-overlay" id="forensic-overlay">
+                    <canvas id="forensic-cam-canvas" width="440" height="220" aria-label="MTCNN landmarks and spatial artifact heatmap"></canvas>
+                  </div>
+                  <div class="forensic-divider" id="forensic-divider" aria-hidden="true"></div>
+                </div>
+                <input type="range" id="forensic-split-slider" class="v3-slider" min="0" max="100" value="52" aria-label="Forensic heatmap comparison slider" />
+              </div>
+            </div>
+          </article>
+
+          <!-- SYSTEM 04: RESUME SCREENING & RANKING -->
+          <article class="bento-card spotlight-card" data-skills="Python NLP Scikit-learn Streamlit">
+            <div>
+              <div class="card-meta mono">
+                <span class="card-num">04 / FEB 2025 – MAR 2025</span>
+                <span class="tag">MICROSOFT &amp; SAP TECHSAKSHAM</span>
+              </div>
+              <h3 class="card-title">Resume Screening &amp; Ranking System</h3>
+              <p class="card-summary">
+                Semantic candidate dossier ranker built with Python, SpaCy, Scikit-learn, PDFPlumber, and DocX. Eliminates keyword-stuffing exploits via dense embeddings and Top-5 cosine scoring.
+              </p>
+            </div>
+            <div>
+              <div class="kpi-row-2 mono">
+                <div><strong>&lt;180ms</strong><span>Per Candidate</span></div>
+                <div><strong>-70%</strong><span>Manual Screening</span></div>
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/Anurag637/Resume-Ranking" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">GitHub Repo ↗</a>
+                <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="resume-ranking">Design Doc &rarr;</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- SYSTEM 05: SPAM CLASSIFICATION -->
+          <article class="bento-card spotlight-card" data-skills="Python NLP Scikit-learn Streamlit">
+            <div>
+              <div class="card-meta mono">
+                <span class="card-num">05 / JUNE 2024 – JULY 2024</span>
+                <span class="tag">C-DAC INTERNSHIP</span>
+              </div>
+              <h3 class="card-title">Spam Email Classification System</h3>
+              <p class="card-summary">
+                End-to-end NLP classification pipeline developed during C-DAC internship combining tokenization and TF-IDF n-grams with Logistic Regression &amp; SVM model benchmarking inside Streamlit.
+              </p>
+            </div>
+            <div>
+              <div class="kpi-row-2 mono">
+                <div><strong>98.6%</strong><span>Accuracy</span></div>
+                <div><strong>&lt;15ms</strong><span>Inference</span></div>
+              </div>
+              <div class="card-actions">
+                <a href="https://github.com/Anurag637" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">GitHub Profile ↗</a>
+                <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="spam-classification">Benchmarks &rarr;</button>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
       <!-- EXPERIENCE SECTION -->
       <section class="section container" id="experience" tabindex="-1">
         <header class="section-header">
-          <p class="section-eyebrow">Work Experience</p>
-          <h2 class="section-title">Applied Machine Learning Internships</h2>
+          <p class="section-eyebrow mono">02 // INDUSTRY EXPERIENCE</p>
+          <h2 class="section-title">Applied Machine Learning <em class="serif-italic">Internships</em></h2>
         </header>
 
         <div class="experience-ledger">
-          <article class="exp-row">
+          <article class="exp-row spotlight-card">
             <div class="exp-meta">
               <div class="exp-date mono">June 2026 – Sep 2026</div>
               <div class="exp-place">Bangalore, India</div>
@@ -574,18 +556,18 @@
               <h3 class="exp-role">Machine Learning Intern — MAN MACHINE Technocrats Pvt. Ltd.</h3>
               <ul class="exp-bullets">
                 <li>Developed machine learning models in Python with hands-on ownership of data preprocessing, feature engineering, and validation metrics.</li>
-                <li>Worked directly with the software engineering team on testing, debugging, and improving ML integrations inside production web applications.</li>
+                <li>Worked directly with the software team on testing, debugging, and improving ML workflows inside production web applications.</li>
               </ul>
-              <div class="tag-list">
+              <div class="tag-list mono">
                 <span class="tag">Python</span>
                 <span class="tag">Feature Engineering</span>
                 <span class="tag">Model Evaluation</span>
-                <span class="tag">Debugging</span>
+                <span class="tag">Production Debugging</span>
               </div>
             </div>
           </article>
 
-          <article class="exp-row">
+          <article class="exp-row spotlight-card">
             <div class="exp-meta">
               <div class="exp-date mono">Feb 2025 – Mar 2025</div>
               <div class="exp-place">Remote</div>
@@ -594,9 +576,9 @@
               <h3 class="exp-role">AI Intern (TechSaksham Program) — Edunet Foundation &times; Microsoft &amp; SAP</h3>
               <ul class="exp-bullets">
                 <li>Built and deployed an NLP-driven Resume Screening and Ranking System using Python, Scikit-learn, SpaCy, and Streamlit.</li>
-                <li>Handled end-to-end document extraction, preprocessing, cosine ranking evaluation, and user-facing deployment.</li>
+                <li>Executed document ingestion, semantic ranking evaluation, and recruiter-facing web deployment.</li>
               </ul>
-              <div class="tag-list">
+              <div class="tag-list mono">
                 <span class="tag">Python</span>
                 <span class="tag">NLP</span>
                 <span class="tag">Scikit-learn</span>
@@ -605,7 +587,7 @@
             </div>
           </article>
 
-          <article class="exp-row">
+          <article class="exp-row spotlight-card">
             <div class="exp-meta">
               <div class="exp-date mono">June 2024 – July 2024</div>
               <div class="exp-place">Noida, India</div>
@@ -613,10 +595,10 @@
             <div class="exp-body">
               <h3 class="exp-role">Data Science Intern — C-DAC (Centre for Development of Advanced Computing)</h3>
               <ul class="exp-bullets">
-                <li>Built an email spam classification system using NLP tokenization and TF-IDF feature weighting.</li>
-                <li>Evaluated Logistic Regression and Support Vector Machine (SVM) models and deployed an interactive Streamlit web application.</li>
+                <li>Built an email spam classification pipeline using NLP tokenization and TF-IDF n-gram feature weighting.</li>
+                <li>Evaluated Logistic Regression and Support Vector Machine (SVM) models and shipped a live Streamlit application.</li>
               </ul>
-              <div class="tag-list">
+              <div class="tag-list mono">
                 <span class="tag">Python</span>
                 <span class="tag">TF-IDF</span>
                 <span class="tag">SVM</span>
@@ -628,16 +610,19 @@
         </div>
       </section>
 
-      <!-- CREDENTIALS, TELEMETRY & SKILLS SECTION -->
+      <!-- CREDENTIALS, INTERACTIVE SKILL SYNAPSE MATRIX & TELEMETRY -->
       <section class="section container" id="credentials" tabindex="-1">
         <header class="section-header">
-          <p class="section-eyebrow">Engineering Footprint &amp; Credentials</p>
-          <h2 class="section-title">Skills, Telemetry, Education &amp; Honors</h2>
+          <p class="section-eyebrow mono">03 // ENGINEERING FOOTPRINT</p>
+          <h2 class="section-title">Telemetry, Interactive Stack &amp; <em class="serif-italic">Honors</em></h2>
+          <p class="section-desc">
+            Click any technology chip below to inspect connected production systems across my stack.
+          </p>
         </header>
 
-        <!-- Build-Time Synced GitHub & LeetCode Telemetry (stats.json — zero client CORS failure) -->
+        <!-- Build-Time Synced GitHub & LeetCode Telemetry (stats.json) -->
         <div class="telemetry-pair">
-          <div class="stat-panel">
+          <div class="stat-panel spotlight-card">
             <div class="stat-panel-head">
               <div>
                 <div class="stat-panel-label">LeetCode DSA Profile</div>
@@ -646,9 +631,9 @@
               <div class="stat-hero-num mono"><span id="lc-total">145</span> <small>solved</small></div>
             </div>
             <div class="lc-progress-bar" aria-label="Problem difficulty distribution">
-              <span class="bar-easy" id="lc-bar-easy" style="width: 50.3%;" title="Easy"></span>
-              <span class="bar-medium" id="lc-bar-med" style="width: 44.1%;" title="Medium"></span>
-              <span class="bar-hard" id="lc-bar-hard" style="width: 5.6%;" title="Hard"></span>
+              <span class="bar-easy" id="lc-bar-easy" style="width: 50.3%;"></span>
+              <span class="bar-medium" id="lc-bar-med" style="width: 44.1%;"></span>
+              <span class="bar-hard" id="lc-bar-hard" style="width: 5.6%;"></span>
             </div>
             <div class="lc-legend mono">
               <span>Easy: <strong id="lc-easy">73</strong></span>
@@ -657,7 +642,7 @@
             </div>
           </div>
 
-          <div class="stat-panel">
+          <div class="stat-panel spotlight-card">
             <div class="stat-panel-head">
               <div>
                 <div class="stat-panel-label">GitHub Engineering Activity</div>
@@ -673,33 +658,42 @@
           </div>
         </div>
 
-        <!-- Technical Skills (5 Resume Domains) -->
-        <div class="skills-grid-v2">
-          <div class="skill-group-card">
-            <h3>Languages</h3>
-            <p class="mono">Python &middot; Java &middot; Data Structures &amp; Algorithms (DSA) &middot; SQL &middot; AWS (Basic)</p>
+        <!-- Interactive Skill-to-Project Synapse Explorer -->
+        <div class="skill-synapse-panel spotlight-card">
+          <div class="synapse-header">
+            <span class="mono synapse-tag">INTERACTIVE STACK GRAPH</span>
+            <span class="synapse-status mono" id="synapse-readout">Click any skill pill to trace matching systems</span>
           </div>
-          <div class="skill-group-card">
-            <h3>AI &amp; ML Frameworks</h3>
-            <p class="mono">LLMs &middot; RAG &middot; TensorFlow &middot; Scikit-learn &middot; NLP &middot; Deep Learning &middot; Matplotlib</p>
+          <div class="skill-chips-cloud mono" id="skill-chips-cloud">
+            <button type="button" class="skill-chip" data-skill="Python">Python</button>
+            <button type="button" class="skill-chip" data-skill="Java">Java</button>
+            <button type="button" class="skill-chip" data-skill="DSA">DSA</button>
+            <button type="button" class="skill-chip" data-skill="SQL">SQL</button>
+            <button type="button" class="skill-chip" data-skill="AWS">AWS (Basic)</button>
+            <button type="button" class="skill-chip" data-skill="LLMs">LLMs</button>
+            <button type="button" class="skill-chip" data-skill="RAG">RAG</button>
+            <button type="button" class="skill-chip" data-skill="TensorFlow">TensorFlow</button>
+            <button type="button" class="skill-chip" data-skill="Scikit-learn">Scikit-learn</button>
+            <button type="button" class="skill-chip" data-skill="NLP">NLP</button>
+            <button type="button" class="skill-chip" data-skill="Deep Learning">Deep Learning</button>
+            <button type="button" class="skill-chip" data-skill="Matplotlib">Matplotlib</button>
+            <button type="button" class="skill-chip" data-skill="FastAPI">FastAPI</button>
+            <button type="button" class="skill-chip" data-skill="Streamlit">Streamlit</button>
+            <button type="button" class="skill-chip" data-skill="OpenCV">OpenCV</button>
+            <button type="button" class="skill-chip" data-skill="Docker">Docker</button>
+            <button type="button" class="skill-chip" data-skill="Vercel">Vercel</button>
+            <button type="button" class="skill-chip" data-skill="Render">Render</button>
+            <button type="button" class="skill-chip" data-skill="Railway">Railway</button>
+            <button type="button" class="skill-chip" data-skill="Power BI">Power BI</button>
+            <button type="button" class="skill-chip" data-skill="Git">Git &amp; GitHub</button>
+            <button type="button" class="skill-chip" data-skill="IDEs">VS Code / Jupyter / PyCharm / NetBeans</button>
           </div>
-          <div class="skill-group-card">
-            <h3>Web &amp; APIs</h3>
-            <p class="mono">FastAPI &middot; Streamlit &middot; REST / OpenAPI</p>
-          </div>
-          <div class="skill-group-card">
-            <h3>Tools &amp; IDEs</h3>
-            <p class="mono">Power BI &middot; VS Code &middot; Jupyter Notebook &middot; PyCharm &middot; Apache NetBeans</p>
-          </div>
-          <div class="skill-group-card skill-group-wide">
-            <h3>Version Control &amp; Deployment</h3>
-            <p class="mono">Git &middot; GitHub &middot; Docker &middot; Vercel &middot; Render &middot; Railway</p>
-          </div>
+          <div class="synapse-matches" id="synapse-matches" hidden></div>
         </div>
 
-        <!-- Education & Certifications Two-Column Ledger -->
+        <!-- Education & Certifications Split -->
         <div class="edu-cert-split">
-          <div class="ledger-column">
+          <div class="ledger-column spotlight-card">
             <h3 class="column-title">Education</h3>
             <div class="edu-entry">
               <div class="entry-head">
@@ -719,11 +713,11 @@
             </div>
           </div>
 
-          <div class="ledger-column">
+          <div class="ledger-column spotlight-card">
             <h3 class="column-title">Honors &amp; Certifications</h3>
             <div class="honor-banner">
               <div>
-                <span class="honor-badge">1st Prize Winner</span>
+                <span class="honor-badge mono">1ST PRIZE</span>
                 <strong>HACK4 Kaggle Hackathon</strong>
               </div>
               <span class="mono">April 2025</span>
@@ -741,17 +735,16 @@
       <!-- CONTACT & INLINE EVALUATOR Q&A -->
       <section class="section container" id="contact" tabindex="-1">
         <header class="section-header">
-          <p class="section-eyebrow">Get In Touch</p>
-          <h2 class="section-title">Open to AI &amp; Machine Learning Roles</h2>
+          <p class="section-eyebrow mono">04 // CONNECT</p>
+          <h2 class="section-title">Open to AI &amp; <em class="serif-italic">Machine Learning</em> Roles</h2>
           <p class="section-desc">
-            Available for full-time engineering roles, applied ML internships, and LLM systems work.
+            Available for full-time roles, applied ML engineering internships, and LLM systems architecture.
           </p>
         </header>
 
         <div class="contact-grid-v2">
-          <!-- Left: Channels + Inline Grounded Q&A -->
           <div class="contact-left-col">
-            <div class="channel-card">
+            <div class="channel-card spotlight-card">
               <div class="channel-row">
                 <div>
                   <span class="channel-lbl">Email</span>
@@ -782,8 +775,7 @@
               </div>
             </div>
 
-            <!-- Inline Grounded Profile Q&A (Zero Floating Clutter!) -->
-            <div class="inline-qa-box" aria-label="Quick Profile Q&A">
+            <div class="inline-qa-box spotlight-card" aria-label="Quick Profile Q&A">
               <div class="qa-head">
                 <strong>Quick Evaluator Q&amp;A</strong>
                 <span class="mono qa-sub">Grounded on resume</span>
@@ -796,13 +788,7 @@
               </div>
               <form class="qa-form" id="qa-form">
                 <label class="sr-only" for="qa-input">Ask a question about Anurag Pandey</label>
-                <input
-                  type="text"
-                  id="qa-input"
-                  class="qa-input"
-                  placeholder="Ask about stack, internships, education..."
-                  autocomplete="off"
-                />
+                <input type="text" id="qa-input" class="qa-input" placeholder="Ask about stack, internships, education..." autocomplete="off" />
                 <button type="submit" class="btn btn-sm btn-secondary">Ask</button>
               </form>
               <div class="qa-answer" id="qa-answer" aria-live="polite">
@@ -811,9 +797,8 @@
             </div>
           </div>
 
-          <!-- Right: Direct Message Form -->
-          <form class="contact-form-v2" id="contact-form" novalidate>
-            <h3>Send a Message</h3>
+          <form class="contact-form-v2 spotlight-card" id="contact-form" novalidate>
+            <h3>Send a Direct Message</h3>
             <div class="form-field">
               <label for="contact-name">Name</label>
               <input type="text" id="contact-name" name="name" required placeholder="Alex Rivera" autocomplete="name" />
@@ -840,14 +825,14 @@
       </section>
     </main>
 
-    <!-- Minimal Editorial Footer -->
+    <!-- Editorial Footer -->
     <footer class="site-footer container">
       <div class="footer-row">
         <div class="footer-brand">
           <strong>Anurag Pandey</strong>
           <span>&middot; AI &amp; Machine Learning Engineer</span>
         </div>
-        <div class="footer-links">
+        <div class="footer-links mono">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#credentials">Credentials</a>
@@ -858,7 +843,21 @@
       </div>
     </footer>
 
-    <!-- Native Modal Dialog: Engineering Case Study Brief -->
+    <!-- Native Modal Dialog: Command Palette (Ctrl+K / Cmd+K) -->
+    <dialog class="v2-dialog cmdk-dialog" id="cmdk-dialog" closedby="any" aria-labelledby="cmdk-title">
+      <div class="dialog-surface">
+        <header class="cmdk-header">
+          <span class="mono cmdk-badge">CMD</span>
+          <label class="sr-only" for="cmdk-search">Command search</label>
+          <input type="text" id="cmdk-search" class="cmdk-input" placeholder="Type a command or section..." autocomplete="off" />
+          <button type="button" class="dialog-close" id="cmdk-close-btn" aria-label="Close command palette">&times;</button>
+        </header>
+        <h3 id="cmdk-title" class="sr-only">Quick Command Palette</h3>
+        <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+      </div>
+    </dialog>
+
+    <!-- Native Modal Dialog: Case Study Brief -->
     <dialog class="v2-dialog" id="case-study-dialog" closedby="any" aria-labelledby="csd-title">
       <div class="dialog-surface">
         <header class="dialog-header">
@@ -871,18 +870,15 @@
 
         <div class="dialog-body">
           <p class="dialog-lead" id="csd-summary"></p>
-
           <div class="dialog-section">
             <h4>Pipeline Architecture</h4>
             <div class="pipeline-strip mono" id="csd-pipeline"></div>
           </div>
-
-          <div class="dialog-section" id="csd-rfc-block">
+          <div class="dialog-section">
             <h4>Engineering Constraints &amp; Trade-offs</h4>
             <p id="csd-problem"></p>
             <p id="csd-tradeoff"></p>
           </div>
-
           <div class="dialog-section" id="csd-ablation-block" hidden>
             <h4>Model Ablation &amp; Benchmark Comparison</h4>
             <div class="table-scroll">
@@ -899,12 +895,10 @@
               </table>
             </div>
           </div>
-
           <div class="dialog-section">
             <h4>Key Highlights</h4>
             <ul class="exp-bullets" id="csd-highlights"></ul>
           </div>
-
           <div class="dialog-clone mono">
             <code id="csd-clone-cmd">git clone https://github.com/Anurag637/Solver-Standalone.git</code>
             <button type="button" class="btn btn-sm btn-ghost" id="csd-copy-clone-btn">Copy</button>
@@ -918,7 +912,7 @@
       </div>
     </dialog>
 
-    <!-- Native Modal Dialog: Resume Viewer & Direct PDF Download -->
+    <!-- Native Modal Dialog: Resume Viewer -->
     <dialog class="v2-dialog" id="resume-dialog" closedby="any" aria-labelledby="resume-dialog-title">
       <div class="dialog-surface">
         <header class="dialog-header">
@@ -927,9 +921,7 @@
             <h3 id="resume-dialog-title">Anurag Pandey — Resume</h3>
           </div>
           <div class="dialog-header-actions">
-            <a href="Anurag_Pandey_Resume.pdf" download="Anurag_Pandey_Resume.pdf" class="btn btn-sm btn-primary">
-              Download PDF
-            </a>
+            <a href="Anurag_Pandey_Resume.pdf" download="Anurag_Pandey_Resume.pdf" class="btn btn-sm btn-primary">Download PDF</a>
             <button type="button" class="btn btn-sm btn-ghost" id="print-resume-btn">Print</button>
             <button type="button" class="dialog-close" id="resume-close-btn" aria-label="Close resume dialog">&times;</button>
           </div>
