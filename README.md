@@ -1,7 +1,7 @@
 # 🌌 Anurag Pandey — AI & Machine Learning Engineer
 
 [![Vercel Deployment](https://img.shields.io/badge/Vercel-Live%20Website-black?logo=vercel)](https://anurag-pandey.vercel.app/)
-[![QChat Gateway](https://img.shields.io/badge/Vercel-QChat%20Gateway-black?logo=vercel)](https://qchat-gateway.vercel.app/)
+[![QChat Gateway](https://img.shields.io/badge/Vercel-QChat%20Gateway-black?logo=vercel)](https://qchat-eta.vercel.app/)
 [![Flagship API](https://img.shields.io/badge/Render-Solver%20API-46E3B7?logo=render)](https://screensolver-api.onrender.com/)
 [![GitHub Profile](https://img.shields.io/badge/GitHub-Anurag637-181717?logo=github)](https://github.com/Anurag637)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?logo=linkedin)](https://www.linkedin.com/in/anurag637/)
@@ -26,7 +26,7 @@ AI & Machine Learning Engineer with hands-on experience in developing and deploy
 | System | Stack & Runtime | Deployment | Architecture Overview |
 | :--- | :--- | :--- | :--- |
 | [**Solver-Standalone**](https://github.com/Anurag637/Solver-Standalone) | Python, FastAPI, Uvicorn ASGI | [Render Cloud](https://screensolver-api.onrender.com/) | Decoupled asynchronous OCR extraction and visual reasoning microservice with OpenAPI schemas & CORS support. |
-| [**QChat LLM Gateway**](https://github.com/Anurag637/QChat) | Python, FastAPI, Hugging Face Transformers | [Vercel](https://qchat-gateway.vercel.app/) | Complexity-aware LLM prompt router with request caching, model registry controls, and gateway monitoring. |
+| [**QChat LLM Gateway**](https://github.com/Anurag637/QChat) | Python, FastAPI, Hugging Face Transformers | [Vercel](https://qchat-eta.vercel.app/) | Complexity-aware LLM prompt router with request caching, model registry controls, and gateway monitoring. |
 | [**Deepfake Detection**](https://github.com/Anurag637/Deepfake-Detection) | Python, TensorFlow, OpenCV, FastAPI, Streamlit | GitHub Repo | CNN-based deepfake forensic pipeline trained & evaluated across DFDC and FaceForensics++ datasets. |
 | [**Resume Screening & Ranking**](https://github.com/Anurag637/Resume-Ranking) | Python, NLP, Scikit-learn | Microsoft & SAP TechSaksham | End-to-end NLP preprocessing, evaluation, and candidate ranking pipeline built during the Edunet Foundation internship. |
 | [**Spam Email Classifier**](https://github.com/Anurag637) | Python, NLP (TF-IDF), Logistic Regression, SVM, Streamlit | C-DAC Internship | Comparative Logistic Regression and SVM NLP spam classification models deployed in a live Streamlit web app. |

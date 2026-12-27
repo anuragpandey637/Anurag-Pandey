@@ -1,12 +1,38 @@
 /**
- * Anurag Pandey — Portfolio Client Script
- * Minimal, zero-bloat vanilla ES module:
- * Theme toggle, adaptive header, scrollspy, project briefs, resume modal, verified stats, and email draft form.
+ * Anurag Pandey — V4 Obsidian Atelier Client Script
+ * Lean, zero-bloat vanilla ES module:
+ * Theme toggle, adaptive navbar, scroll progress, hero preview tabs, scroll reveal,
+ * project briefs, resume modal, verified stats (donut ring), and email draft form.
  */
 
 const PROJECTS = {
+  "llm-gateway": {
+    eyebrow: "01 / LLM Infrastructure",
+    title: "LLM Inference Gateway & Prompt Router (QChat)",
+    summary:
+      "Built an LLM Inference Gateway and Prompt Router with FastAPI for request routing, caching, and monitoring using Python and Hugging Face Transformers, deployed on Vercel.",
+    pipeline: [
+      "Incoming Prompt",
+      "Complexity Router",
+      "Request Cache",
+      "Model Dispatch",
+      "Gateway Monitoring"
+    ],
+    problem:
+      "Sending every prompt blindly to a heavy model wastes inference compute and makes monitoring across heterogeneous backends harder to manage.",
+    tradeoff:
+      "Centralized FastAPI routing logic, request caching, and monitoring controls in one proxy layer paired with an interactive Playground UI.",
+    highlights: [
+      "Developed with Python, FastAPI, and Hugging Face Transformers.",
+      "Live Playground, Metrics, and Model Registry interface on Vercel (qchat-eta.vercel.app).",
+      "Supports Auto-Route mode plus manual token and temperature controls."
+    ],
+    repoUrl: "https://github.com/Anurag637/QChat",
+    cloneUrl: "https://github.com/Anurag637/QChat.git",
+    demoUrl: "https://qchat-eta.vercel.app/"
+  },
   "solver-standalone": {
-    eyebrow: "01 / Microservice API",
+    eyebrow: "02 / Microservice API",
     title: "Solver-Standalone — Vision & OCR API",
     summary:
       "Cloud-hosted asynchronous visual screen solver microservice built with FastAPI and Python, separating screen capture preprocessing and OCR extraction from upstream multimodal reasoning.",
@@ -29,31 +55,6 @@ const PROJECTS = {
     repoUrl: "https://github.com/Anurag637/Solver-Standalone",
     cloneUrl: "https://github.com/Anurag637/Solver-Standalone.git",
     demoUrl: "https://screensolver-api.onrender.com/"
-  },
-  "llm-gateway": {
-    eyebrow: "02 / LLM Infrastructure",
-    title: "LLM Inference Gateway & Prompt Router (QChat)",
-    summary:
-      "Built an LLM Inference Gateway and Prompt Router with FastAPI for request routing, caching, and monitoring using Python and Hugging Face Transformers, deployed on Vercel.",
-    pipeline: [
-      "Incoming Prompt",
-      "Complexity Router",
-      "Request Cache",
-      "Model Dispatch",
-      "Gateway Monitoring"
-    ],
-    problem:
-      "Sending every prompt blindly to a heavy model wastes inference compute and makes monitoring across heterogeneous backends harder to manage.",
-    tradeoff:
-      "Centralized FastAPI routing logic, request caching, and monitoring controls in one proxy layer paired with an interactive Playground UI.",
-    highlights: [
-      "Developed with Python, FastAPI, and Hugging Face Transformers.",
-      "Live Playground, Metrics, and Model Registry interface on Vercel.",
-      "Supports Auto-Route mode plus manual token/temperature overrides."
-    ],
-    repoUrl: "https://github.com/Anurag637/QChat",
-    cloneUrl: "https://github.com/Anurag637/QChat.git",
-    demoUrl: "https://qchat-gateway.vercel.app/"
   },
   "deepfake-detection": {
     eyebrow: "03 / Computer Vision",
@@ -229,26 +230,88 @@ function initAdaptiveNavbar() {
   });
 }
 
-function initScrollspy() {
+function initScrollEffects() {
+  const bar = document.getElementById("scroll-progress");
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    if (bar) bar.style.setProperty("--scroll-pct", pct.toFixed(1));
+  };
+  updateProgress();
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  window.addEventListener("resize", updateProgress, { passive: true });
+
+  // Active nav link scrollspy
   const links = [...document.querySelectorAll("#site-menu a")];
   const sections = [...document.querySelectorAll("main > section[id]")];
-  if (!links.length || !sections.length) return;
+  if (links.length && sections.length) {
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach((l) => l.setAttribute("aria-current", l.getAttribute("href") === `#${id}` ? "true" : "false"));
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    sections.forEach((s) => spy.observe(s));
+  }
 
-  const setActive = (id) => {
-    links.forEach((link) => {
-      link.setAttribute("aria-current", link.getAttribute("href") === `#${id}` ? "true" : "false");
-    });
-  };
-
-  const obs = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActive(entry.target.id);
+  // Progressive gentle scroll reveal (never leaves sections stuck invisible on fast scroll/anchor jump)
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = [...document.querySelectorAll(".reveal")];
+  if (!reduce && targets.length && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-motion");
+    const revealPassed = () => {
+      const limit = window.innerHeight + 120;
+      targets.forEach((el) => {
+        if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top <= limit) {
+          el.classList.add("is-visible");
+        }
       });
-    },
-    { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
-  );
-  sections.forEach((section) => obs.observe(section));
+    };
+    const rev = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            rev.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px 80px 0px", threshold: 0.01 }
+    );
+    targets.forEach((el) => rev.observe(el));
+    revealPassed();
+    window.addEventListener("scroll", revealPassed, { passive: true });
+    window.addEventListener("hashchange", () => setTimeout(revealPassed, 80));
+  } else {
+    targets.forEach((el) => el.classList.add("is-visible"));
+  }
+}
+
+function initHeroShowcaseTabs() {
+  const tabs = [...document.querySelectorAll(".showcase-tab")];
+  const panels = [...document.querySelectorAll(".showcase-panel")];
+  if (!tabs.length || !panels.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const targetId = tab.dataset.panel;
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach((p) => {
+        const show = p.id === targetId;
+        p.hidden = !show;
+        p.classList.toggle("active", show);
+      });
+    });
+  });
 }
 
 function attachDialogLightDismiss(dialog) {
@@ -379,12 +442,25 @@ async function initVerifiedTelemetry() {
       set("hero-lc-count", String(total));
 
       if (total > 0) {
-        const be = document.getElementById("lc-bar-easy");
-        const bm = document.getElementById("lc-bar-med");
-        const bh = document.getElementById("lc-bar-hard");
-        if (be) be.style.width = `${((easy / total) * 100).toFixed(1)}%`;
-        if (bm) bm.style.width = `${((medium / total) * 100).toFixed(1)}%`;
-        if (bh) bh.style.width = `${((hard / total) * 100).toFixed(1)}%`;
+        const C = 2 * Math.PI * 46;
+        const lEasy = (easy / total) * C;
+        const lMed = (medium / total) * C;
+        const lHard = (hard / total) * C;
+        const dE = document.getElementById("donut-easy");
+        const dM = document.getElementById("donut-med");
+        const dH = document.getElementById("donut-hard");
+        if (dE) {
+          dE.setAttribute("stroke-dasharray", `${lEasy.toFixed(1)} ${C.toFixed(1)}`);
+          dE.setAttribute("stroke-dashoffset", "0");
+        }
+        if (dM) {
+          dM.setAttribute("stroke-dasharray", `${lMed.toFixed(1)} ${C.toFixed(1)}`);
+          dM.setAttribute("stroke-dashoffset", `-${lEasy.toFixed(1)}`);
+        }
+        if (dH) {
+          dH.setAttribute("stroke-dasharray", `${lHard.toFixed(1)} ${C.toFixed(1)}`);
+          dH.setAttribute("stroke-dashoffset", `-${(lEasy + lMed).toFixed(1)}`);
+        }
       }
     }
 
@@ -439,7 +515,8 @@ function initContactForm() {
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initAdaptiveNavbar();
-  initScrollspy();
+  initScrollEffects();
+  initHeroShowcaseTabs();
   initDialogs();
   initVerifiedTelemetry();
   initContactForm();
