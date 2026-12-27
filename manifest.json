@@ -4,8 +4,8 @@
   "description": "Portfolio of Anurag Pandey — AI & Machine Learning Engineer specializing in LLM systems, Computer Vision, NLP, and FastAPI microservices.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#09090B",
-  "theme_color": "#09090B",
+  "background_color": "#090A0D",
+  "theme_color": "#090A0D",
   "icons": [
     {
       "src": "favicon.svg",
