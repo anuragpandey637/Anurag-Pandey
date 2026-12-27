@@ -16,8 +16,7 @@
   :root {
     color-scheme: light dark;
 
-    /* Color Space Fallback Tokens */
-    --in-oklab: ;
+    /* Color Space Fallback Token */
     --in-oklch: ;
 
     /* Light Surface Palette (Swiss Architectural Paper) */
@@ -75,7 +74,6 @@
 
   @supports (background: linear-gradient(in oklab, white, black)) {
     :root {
-      --in-oklab: in oklab;
       --in-oklch: in oklch;
     }
   }
@@ -960,8 +958,7 @@
     gap: 0.65rem;
   }
 
-  .pane-label,
-  .pane-head {
+  .pane-label {
     display: flex;
     justify-content: space-between;
     align-items: center;
