@@ -1,10 +1,17 @@
 {
-  "generated_at": "2026-12-02",
+  "generated_at": "2026-12-28",
   "github": {
     "login": "Anurag637",
     "public_repos": 36,
     "html_url": "https://github.com/Anurag637",
     "recent_repos": [
+      {
+        "name": "QChat",
+        "language": "Python",
+        "stars": 1,
+        "url": "https://github.com/Anurag637/QChat",
+        "updated_at": "2026-12-15"
+      },
       {
         "name": "Quick-Bite",
         "language": null,
@@ -39,19 +46,12 @@
         "stars": 0,
         "url": "https://github.com/Anurag637/devops-demo",
         "updated_at": "2026-10-06"
-      },
-      {
-        "name": "QChat",
-        "language": "Python",
-        "stars": 1,
-        "url": "https://github.com/Anurag637/QChat",
-        "updated_at": "2026-10-01"
       }
     ]
   },
   "leetcode": {
     "username": "Anurag637",
-    "ranking": 1245180,
+    "ranking": 1258970,
     "total": 145,
     "easy": 73,
     "medium": 64,
