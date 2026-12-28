@@ -184,124 +184,136 @@
             </ul>
           </div>
 
-          <!-- Interactive Real-Project Showcase Deck (Zero Gimmicks) -->
-          <div class="showcase-shell" aria-label="Featured system preview switcher">
-            <div class="showcase-tabs mono" role="tablist" aria-label="Preview a featured system">
-              <button type="button" class="showcase-tab active" role="tab" aria-selected="true" aria-controls="panel-qchat" id="tab-qchat" data-panel="panel-qchat">
-                01 &middot; QChat
-              </button>
-              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="panel-solver" id="tab-solver" data-panel="panel-solver">
-                02 &middot; Solver API
-              </button>
-              <button type="button" class="showcase-tab" role="tab" aria-selected="false" aria-controls="panel-deepfake" id="tab-deepfake" data-panel="panel-deepfake">
-                03 &middot; Deepfake CNN
-              </button>
+          <!-- Interactive 3D Pop-Out Flippable Portrait Card -->
+          <div class="portrait-col">
+            <div class="portrait-scene" id="portrait-scene">
+              <div class="portrait-shadow" aria-hidden="true"></div>
+              <div class="portrait-tilt" id="portrait-tilt">
+                <div class="portrait-flip" id="portrait-flip" data-flipped="false">
+                  <!-- Front Face: Multi-Layer 3D Pop-Out Portrait -->
+                  <div class="portrait-face portrait-face-front" id="portrait-front">
+                    <div class="portrait-layer portrait-backplate" aria-hidden="true">
+                      <div class="portrait-grid-bg"></div>
+                      <div class="portrait-aura"></div>
+                      <div class="portrait-top-bar mono">
+                        <span>AP &middot; 027</span>
+                        <span class="portrait-role-chip">
+                          <span class="live-dot" aria-hidden="true"></span><span>LIVE</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="portrait-layer portrait-depth-bg" aria-hidden="true">
+                      <span class="portrait-monogram">AP</span>
+                      <svg viewBox="0 0 320 320" class="portrait-reticle" fill="none">
+                        <circle cx="160" cy="148" r="118" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.45"></circle>
+                        <circle cx="160" cy="148" r="138" stroke="currentColor" stroke-width="0.75" opacity="0.2"></circle>
+                        <path d="M160 16 v12 M160 268 v12 M28 148 h12 M280 148 h12" stroke="currentColor" stroke-width="1.2" opacity="0.55"></path>
+                      </svg>
+                    </div>
+
+                    <div class="portrait-layer portrait-cutout-wrap">
+                      <img
+                        src="assets/anurag_portrait.webp"
+                        alt="Studio portrait of Anurag Pandey, AI and Machine Learning Engineer"
+                        width="937"
+                        height="960"
+                        class="portrait-cutout-img"
+                        decoding="async"
+                        fetchpriority="high"
+                      />
+                      <div class="portrait-bottom-fade" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="portrait-layer portrait-glare" aria-hidden="true"></div>
+
+                    <div class="portrait-layer portrait-nameplate">
+                      <div class="nameplate-text">
+                        <strong>Anurag Pandey</strong>
+                        <span class="mono">AI &amp; ML Engineer &middot; '27</span>
+                      </div>
+                      <button
+                        type="button"
+                        class="portrait-flip-btn"
+                        id="portrait-flip-to-back"
+                        aria-label="Flip portrait card to view credentials"
+                        aria-pressed="false"
+                        title="Flip card"
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+                          <path d="M3 3v5h5"></path>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Back Face: Brushed Titanium Credentials Pass -->
+                  <div class="portrait-face portrait-face-back" id="portrait-back" aria-hidden="true" inert>
+                    <div class="pass-glare" aria-hidden="true"></div>
+                    <div class="pass-head">
+                      <div>
+                        <span class="pass-eyebrow mono">Credentials Pass</span>
+                        <strong class="pass-title">Anurag Pandey</strong>
+                      </div>
+                      <button
+                        type="button"
+                        class="portrait-flip-btn"
+                        id="portrait-flip-to-front"
+                        aria-label="Flip card back to portrait"
+                        aria-pressed="true"
+                        title="Back to portrait"
+                      >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
+                          <path d="M21 3v5h-5"></path>
+                        </svg>
+                      </button>
+                    </div>
+
+                    <dl class="pass-ledger">
+                      <div>
+                        <dt class="mono">Degree</dt>
+                        <dd>B.Tech CSE (AI &amp; ML)</dd>
+                      </div>
+                      <div>
+                        <dt class="mono">University</dt>
+                        <dd>K. R. Mangalam Univ &middot; '27</dd>
+                      </div>
+                      <div>
+                        <dt class="mono">CGPA</dt>
+                        <dd class="pass-accent">8.5 / 10.0</dd>
+                      </div>
+                      <div>
+                        <dt class="mono">Honor</dt>
+                        <dd>1st Prize &middot; HACK4 Kaggle</dd>
+                      </div>
+                      <div>
+                        <dt class="mono">Experience</dt>
+                        <dd>C-DAC &middot; MS/SAP &middot; MMT</dd>
+                      </div>
+                      <div>
+                        <dt class="mono">Activity</dt>
+                        <dd><span id="pass-lc-count">145</span> LeetCode &middot; <span id="pass-gh-count">36</span> Repos</dd>
+                      </div>
+                    </dl>
+
+                    <div class="pass-footer">
+                      <span class="pass-mail mono">anurag637@zohomail.in</span>
+                      <div class="pass-links mono">
+                        <a href="https://github.com/Anurag637" target="_blank" rel="noreferrer">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/anurag637/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+                        <a href="Anurag_Pandey_Resume.pdf" download="Anurag_Pandey_Resume.pdf">PDF ↓</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <div class="showcase-stage">
-              <!-- Panel 1: Real Live QChat Screenshot -->
-              <div class="showcase-panel active" role="tabpanel" id="panel-qchat" aria-labelledby="tab-qchat">
-                <div class="window-chrome">
-                  <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span class="win-url mono">qchat-eta.vercel.app</span>
-                  <span class="win-live mono"><span class="live-dot" aria-hidden="true"></span>Live</span>
-                </div>
-                <div class="showcase-media">
-                  <img
-                    src="assets/qchat_preview.png"
-                    alt="Live QChat 3.1 interface showing Auto-Route smart router, multi-provider LLM support across Gemini, Groq, OpenRouter, Hugging Face and local models, prompt starter cards, and streaming chat composer"
-                    width="2160"
-                    height="1283"
-                    class="showcase-img"
-                  />
-                </div>
-                <div class="showcase-foot">
-                  <div>
-                    <strong>LLM Inference Gateway &amp; Prompt Router</strong>
-                    <span>FastAPI &middot; Hugging Face Transformers &middot; Vercel</span>
-                  </div>
-                  <a href="https://qchat-eta.vercel.app/" target="_blank" rel="noreferrer" class="foot-link mono">Open ↗</a>
-                </div>
-              </div>
-
-              <!-- Panel 2: Solver-Standalone FastAPI Contract Preview -->
-              <div class="showcase-panel" role="tabpanel" id="panel-solver" aria-labelledby="tab-solver" hidden>
-                <div class="window-chrome">
-                  <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span class="win-url mono">screensolver-api.onrender.com</span>
-                  <span class="win-live mono"><span class="live-dot" aria-hidden="true"></span>Live</span>
-                </div>
-                <div class="showcase-code mono" aria-label="Conceptual FastAPI request schema">
-                  <div class="code-caption">CONCEPTUAL API FLOW &middot; FASTAPI / UVICORN</div>
-                  <pre><code><span class="tk-method">POST</span> <span class="tk-path">/solve</span> HTTP/1.1
-<span class="tk-dim">Content-Type:</span> multipart/form-data
-
-<span class="tk-comment"># Decoupled ASGI pipeline</span>
-<span class="tk-key">1. ingest</span>   &rarr; high-DPI screen frame
-<span class="tk-key">2. ocr</span>      &rarr; normalized text extraction
-<span class="tk-key">3. reason</span>   &rarr; upstream multimodal model
-<span class="tk-key">4. return</span>   &rarr; <span class="tk-ok">200 OK</span> typed JSON + CORS</code></pre>
-                </div>
-                <div class="showcase-foot">
-                  <div>
-                    <strong>Solver-Standalone Vision &amp; OCR API</strong>
-                    <span>Python &middot; FastAPI &middot; OpenAPI / Swagger &middot; Render</span>
-                  </div>
-                  <a href="https://screensolver-api.onrender.com/" target="_blank" rel="noreferrer" class="foot-link mono">Open ↗</a>
-                </div>
-              </div>
-
-              <!-- Panel 3: Deepfake CNN Conceptual Pipeline Preview -->
-              <div class="showcase-panel" role="tabpanel" id="panel-deepfake" aria-labelledby="tab-deepfake" hidden>
-                <div class="window-chrome">
-                  <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                  <span class="win-url mono">github.com/Anurag637/Deepfake-Detection</span>
-                  <span class="win-tag mono">DFDC / FF++</span>
-                </div>
-                <div class="showcase-diagram" aria-label="Conceptual CNN deepfake detection pipeline">
-                  <svg viewBox="0 0 420 205" class="mini-arch-svg" role="img" aria-label="Frame extraction, OpenCV face ROI alignment, TensorFlow CNN classification, and FastAPI/Streamlit serving">
-                    <rect x="18" y="28" width="90" height="118" rx="10" class="diag-box" />
-                    <rect x="30" y="42" width="66" height="38" rx="5" class="diag-inner" />
-                    <rect x="30" y="88" width="66" height="38" rx="5" class="diag-inner" />
-                    <text x="63" y="166" class="diag-lbl" text-anchor="middle">Video Frames</text>
-                    <text x="63" y="181" class="diag-sub" text-anchor="middle">DFDC &middot; FF++</text>
-
-                    <line x1="108" y1="87" x2="128" y2="87" class="diag-line" />
-
-                    <rect x="128" y="28" width="90" height="118" rx="10" class="diag-box" />
-                    <rect x="148" y="54" width="50" height="66" rx="18" class="diag-roi" />
-                    <path d="M142 52 v-8 h8 M204 52 v-8 h-8 M142 122 v8 h8 M204 122 v8 h-8" class="diag-bracket" fill="none" />
-                    <text x="173" y="166" class="diag-lbl" text-anchor="middle">OpenCV ROI</text>
-                    <text x="173" y="181" class="diag-sub" text-anchor="middle">Face Crop</text>
-
-                    <line x1="218" y1="87" x2="238" y2="87" class="diag-line" />
-
-                    <rect x="238" y="28" width="84" height="118" rx="10" class="diag-box diag-accent" />
-                    <rect x="252" y="48" width="56" height="12" rx="3" class="diag-layer" />
-                    <rect x="256" y="68" width="48" height="12" rx="3" class="diag-layer" />
-                    <rect x="260" y="88" width="40" height="12" rx="3" class="diag-layer" />
-                    <rect x="264" y="108" width="32" height="12" rx="3" class="diag-layer-hi" />
-                    <text x="280" y="166" class="diag-lbl" text-anchor="middle">TF CNN</text>
-                    <text x="280" y="181" class="diag-sub" text-anchor="middle">TensorFlow</text>
-
-                    <line x1="322" y1="87" x2="340" y2="87" class="diag-line" />
-
-                    <rect x="340" y="42" width="64" height="40" rx="8" class="diag-box" />
-                    <text x="372" y="66" class="diag-lbl-sm" text-anchor="middle">FastAPI</text>
-                    <rect x="340" y="92" width="64" height="40" rx="8" class="diag-box diag-emerald" />
-                    <text x="372" y="116" class="diag-lbl-sm" text-anchor="middle">Streamlit</text>
-                    <text x="372" y="166" class="diag-lbl" text-anchor="middle">Serving</text>
-                    <text x="372" y="181" class="diag-sub" text-anchor="middle">API + UI</text>
-                  </svg>
-                </div>
-                <div class="showcase-foot">
-                  <div>
-                    <strong>Deepfake Detection System</strong>
-                    <span>TensorFlow &middot; OpenCV &middot; FastAPI &middot; Streamlit</span>
-                  </div>
-                  <a href="https://github.com/Anurag637/Deepfake-Detection" target="_blank" rel="noreferrer" class="foot-link mono">Repo ↗</a>
-                </div>
-              </div>
+            <div class="portrait-caption mono">
+              <span class="caption-desktop">Move cursor for 3D depth &middot; Click card to flip</span>
+              <span class="caption-mobile">Tap card to flip for credentials</span>
             </div>
           </div>
         </div>
