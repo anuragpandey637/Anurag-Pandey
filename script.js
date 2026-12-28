@@ -24,8 +24,8 @@ const PROJECTS = {
       "Centralized FastAPI routing logic, request caching, and monitoring controls in one proxy layer paired with an interactive Playground UI.",
     highlights: [
       "Developed with Python, FastAPI, and Hugging Face Transformers.",
-      "Live Playground, Metrics, and Model Registry interface on Vercel (qchat-eta.vercel.app).",
-      "Supports Auto-Route mode plus manual token and temperature controls."
+      "Live QChat 3.1 interface (qchat-eta.vercel.app) with Auto-Route smart routing, SSE streaming, automatic failover, and Developer Workbench.",
+      "Supports Google Gemini, Groq, OpenRouter, Hugging Face, and local models with Guest/Demo mode."
     ],
     repoUrl: "https://github.com/Anurag637/QChat",
     cloneUrl: "https://github.com/Anurag637/QChat.git",
