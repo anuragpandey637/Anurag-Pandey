@@ -131,7 +131,7 @@ export function initPortrait3DEngine() {
       vDepth = d;
       float x = (aUv.x - 0.5) * 1.44 * uAspect;
       float y = (aUv.y - 0.5) * 1.44;
-      float z = (d - 0.48) * uDepthScale;
+      float z = (d - 0.68) * uDepthScale;
       vec4 wp = vec4(x, y, z, 1.0);
       vWorldPos = wp.xyz;
       gl_Position = uProj * uView * wp;
@@ -251,7 +251,7 @@ export function initPortrait3DEngine() {
 
       vec4 mv = uView * vec4(p, 1.0);
       gl_Position = uProj * mv;
-      float size = (uDark > 0.5 ? 4.2 : 4.4) * uDpr * (2.25 / max(1.05, -mv.z));
+      float size = (uDark > 0.5 ? 4.3 : 4.5) * uDpr * (3.55 / max(2.2, -mv.z));
       gl_PointSize = clamp(size, 1.8, 8.2);
       vCol = aCol;
       vAlpha = aAlpha;
@@ -485,7 +485,7 @@ export function initPortrait3DEngine() {
         const d = dData[i + 2] / 255;
         const px = (u - 0.5) * 1.44 * imgAspect;
         const py = (v - 0.5) * 1.44;
-        const pz = (d - 0.48) * 0.68;
+        const pz = (d - 0.68) * 0.44;
         list.push(
           px, py, pz,
           cData[i] / 255, cData[i + 1] / 255, cData[i + 2] / 255,
@@ -537,9 +537,9 @@ export function initPortrait3DEngine() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const aspect = canvas.width / Math.max(1, canvas.height);
 
-    // Gentle living 3D idle sway so nose-over-cheek depth is unmistakably visible even before dragging!
-    const autoYaw = !isDragging && !reduceMotion ? Math.sin(t * 0.62) * 0.24 : 0.0;
-    const autoPitch = !isDragging && !reduceMotion ? Math.sin(t * 0.44 + 0.8) * 0.06 : 0.0;
+    // Subtle natural living 3D sway (±6° so face proportions stay crisp & un-pinched!)
+    const autoYaw = !isDragging && !reduceMotion ? Math.sin(t * 0.52) * 0.105 : 0.0;
+    const autoPitch = !isDragging && !reduceMotion ? Math.sin(t * 0.38 + 0.6) * 0.032 : 0.0;
 
     curYaw += (targetYaw + autoYaw - curYaw) * 0.095;
     curPitch += (targetPitch + autoPitch - curPitch) * 0.095;
@@ -553,8 +553,9 @@ export function initPortrait3DEngine() {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-    const proj = perspective(0.62, aspect, 0.2, 10.0);
-    const view = modelViewMat(curYaw, curPitch, 2.48, -0.04);
+    // 85mm-equivalent studio portrait lens (FOV 0.41 rad) — ZERO wide-angle facial pinching!
+    const proj = perspective(0.41, aspect, 0.5, 14.0);
+    const view = modelViewMat(curYaw, curPitch, 3.68, -0.04);
 
     const emeraldCol = dark > 0.5 ? [0.10, 0.85, 0.58] : [0.02, 0.49, 0.34];
     const skyCol = dark > 0.5 ? [0.22, 0.76, 0.99] : [0.02, 0.42, 0.65];
@@ -606,7 +607,7 @@ export function initPortrait3DEngine() {
       gl.uniformMatrix4fv(gl.getUniformLocation(progBust, "uProj"), false, proj);
       gl.uniformMatrix4fv(gl.getUniformLocation(progBust, "uView"), false, view);
       gl.uniform1f(gl.getUniformLocation(progBust, "uAspect"), imgAspect);
-      gl.uniform1f(gl.getUniformLocation(progBust, "uDepthScale"), mode === "lidar" ? 0.58 : 0.52);
+      gl.uniform1f(gl.getUniformLocation(progBust, "uDepthScale"), mode === "lidar" ? 0.34 : 0.25);
       gl.uniform3f(gl.getUniformLocation(progBust, "uLightDir"), curPtrX * 1.1 + 0.35, curPtrY * 0.75 + 0.45, 1.0);
       gl.uniform2f(gl.getUniformLocation(progBust, "uPointer"), curPtrX, curPtrY);
       gl.uniform1f(gl.getUniformLocation(progBust, "uTime"), t);
@@ -645,15 +646,15 @@ export function initPortrait3DEngine() {
       const dy = e.clientY - dragStartY;
       dragStartX = e.clientX;
       dragStartY = e.clientY;
-      const maxYaw = mode === "particles" ? 1.25 : 0.72;
-      dragYaw = Math.max(-maxYaw, Math.min(maxYaw, dragYaw + dx * 0.0085));
-      dragPitch = Math.max(-0.38, Math.min(0.42, dragPitch + dy * 0.006));
+      const maxYaw = mode === "particles" ? 1.05 : 0.52;
+      dragYaw = Math.max(-maxYaw, Math.min(maxYaw, dragYaw + dx * 0.0075));
+      dragPitch = Math.max(-0.30, Math.min(0.32, dragPitch + dy * 0.0055));
       targetYaw = dragYaw;
       targetPitch = dragPitch;
       if (reduceMotion) renderFrame(0);
     } else if (!reduceMotion) {
-      targetYaw = dragYaw * 0.35 + ptrX * 0.34;
-      targetPitch = dragPitch * 0.35 - ptrY * 0.16;
+      targetYaw = dragYaw * 0.35 + ptrX * 0.22;
+      targetPitch = dragPitch * 0.35 - ptrY * 0.11;
     }
   });
 
