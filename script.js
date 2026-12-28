@@ -1,7 +1,9 @@
+import { initPortrait3DEngine } from "./portrait3d.js";
+
 /**
  * Anurag Pandey — V4 Obsidian Atelier Client Script
  * Lean, zero-bloat vanilla ES module:
- * Theme toggle, adaptive navbar, scroll progress, 3D portrait card, scroll reveal,
+ * Theme toggle, adaptive navbar, scroll progress, WebGL 3D depth bust, scroll reveal,
  * project briefs, resume modal, verified stats (donut ring), and email draft form.
  */
 
@@ -292,96 +294,7 @@ function initScrollEffects() {
   }
 }
 
-function initPortrait3DCard() {
-  const scene = document.getElementById("portrait-scene");
-  const flip = document.getElementById("portrait-flip");
-  const front = document.getElementById("portrait-front");
-  const back = document.getElementById("portrait-back");
-  const toBackBtn = document.getElementById("portrait-flip-to-back");
-  const toFrontBtn = document.getElementById("portrait-flip-to-front");
-  if (!scene || !flip || !front || !back) return;
-
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const maxTilt = 11.5;
-
-  let curX = 0;
-  let curY = 0;
-  let tgtX = 0;
-  let tgtY = 0;
-  let rafId = null;
-
-  function setFlipped(next) {
-    flip.dataset.flipped = String(next);
-    front.setAttribute("aria-hidden", String(next));
-    back.setAttribute("aria-hidden", String(!next));
-    if (next) {
-      front.setAttribute("inert", "");
-      back.removeAttribute("inert");
-    } else {
-      back.setAttribute("inert", "");
-      front.removeAttribute("inert");
-    }
-    toBackBtn?.setAttribute("aria-pressed", String(next));
-    toFrontBtn?.setAttribute("aria-pressed", String(!next));
-  }
-
-  scene.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
-    if (e.target.closest("#portrait-flip-to-back")) {
-      setFlipped(true);
-      return;
-    }
-    if (e.target.closest("#portrait-flip-to-front")) {
-      setFlipped(false);
-      return;
-    }
-    setFlipped(flip.dataset.flipped !== "true");
-  });
-
-  if (reduce) return;
-
-  function step() {
-    curX += (tgtX - curX) * 0.14;
-    curY += (tgtY - curY) * 0.14;
-    scene.style.setProperty("--rx", `${curX.toFixed(2)}deg`);
-    scene.style.setProperty("--ry", `${curY.toFixed(2)}deg`);
-    scene.style.setProperty("--sx", `${(-curY * 1.15).toFixed(1)}px`);
-    scene.style.setProperty("--sy", `${(14 + curX * 0.85).toFixed(1)}px`);
-    if (Math.abs(tgtX - curX) > 0.03 || Math.abs(tgtY - curY) > 0.03) {
-      rafId = requestAnimationFrame(step);
-    } else {
-      curX = tgtX;
-      curY = tgtY;
-      scene.style.setProperty("--rx", `${curX.toFixed(2)}deg`);
-      scene.style.setProperty("--ry", `${curY.toFixed(2)}deg`);
-      rafId = null;
-    }
-  }
-
-  function kick() {
-    if (rafId === null) rafId = requestAnimationFrame(step);
-  }
-
-  scene.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    const rect = scene.getBoundingClientRect();
-    const px = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-    const py = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
-    tgtY = (px - 0.5) * 2 * maxTilt;
-    tgtX = (0.5 - py) * 2 * maxTilt;
-    scene.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
-    scene.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
-    kick();
-  });
-
-  scene.addEventListener("pointerleave", () => {
-    tgtX = 0;
-    tgtY = 0;
-    scene.style.setProperty("--gx", "50%");
-    scene.style.setProperty("--gy", "32%");
-    kick();
-  });
-}
+// 3D Depth-Map Portrait Engine loaded from ./portrait3d.js
 
 function attachDialogLightDismiss(dialog) {
   if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
@@ -509,7 +422,6 @@ async function initVerifiedTelemetry() {
       set("lc-med", medium);
       set("lc-hard", hard);
       set("hero-lc-count", String(total));
-      set("pass-lc-count", String(total));
 
       if (total > 0) {
         const C = 2 * Math.PI * 46;
@@ -538,10 +450,8 @@ async function initVerifiedTelemetry() {
       const count = String(stats.github.public_repos);
       const ghEl = document.getElementById("gh-total");
       const heroGh = document.getElementById("hero-gh-count");
-      const passGh = document.getElementById("pass-gh-count");
       if (ghEl) ghEl.textContent = count;
       if (heroGh) heroGh.textContent = count;
-      if (passGh) passGh.textContent = count;
     }
   } catch {}
 }
@@ -588,7 +498,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initAdaptiveNavbar();
   initScrollEffects();
-  initPortrait3DCard();
+  initPortrait3DEngine();
   initDialogs();
   initVerifiedTelemetry();
   initContactForm();

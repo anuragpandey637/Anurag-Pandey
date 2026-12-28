@@ -184,137 +184,35 @@
             </ul>
           </div>
 
-          <!-- Interactive 3D Pop-Out Flippable Portrait Card -->
-          <div class="portrait-col">
-            <div class="portrait-scene" id="portrait-scene">
-              <div class="portrait-shadow" aria-hidden="true"></div>
-              <div class="portrait-tilt" id="portrait-tilt">
-                <div class="portrait-flip" id="portrait-flip" data-flipped="false">
-                  <!-- Front Face: Multi-Layer 3D Pop-Out Portrait -->
-                  <div class="portrait-face portrait-face-front" id="portrait-front">
-                    <div class="portrait-layer portrait-backplate" aria-hidden="true">
-                      <div class="portrait-grid-bg"></div>
-                      <div class="portrait-aura"></div>
-                      <div class="portrait-top-bar mono">
-                        <span>AP &middot; 027</span>
-                        <span class="portrait-role-chip">
-                          <span class="live-dot" aria-hidden="true"></span><span>LIVE</span>
-                        </span>
-                      </div>
-                    </div>
-
-                    <div class="portrait-layer portrait-depth-bg" aria-hidden="true">
-                      <span class="portrait-monogram">AP</span>
-                      <svg viewBox="0 0 320 320" class="portrait-reticle" fill="none">
-                        <circle cx="160" cy="148" r="118" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.45"></circle>
-                        <circle cx="160" cy="148" r="138" stroke="currentColor" stroke-width="0.75" opacity="0.2"></circle>
-                        <path d="M160 16 v12 M160 268 v12 M28 148 h12 M280 148 h12" stroke="currentColor" stroke-width="1.2" opacity="0.55"></path>
-                      </svg>
-                    </div>
-
-                    <div class="portrait-layer portrait-cutout-wrap">
-                      <img
-                        src="assets/anurag_portrait.webp"
-                        alt="Studio portrait of Anurag Pandey, AI and Machine Learning Engineer"
-                        width="937"
-                        height="960"
-                        class="portrait-cutout-img"
-                        decoding="async"
-                        fetchpriority="high"
-                      />
-                      <div class="portrait-bottom-fade" aria-hidden="true"></div>
-                    </div>
-
-                    <div class="portrait-layer portrait-glare" aria-hidden="true"></div>
-
-                    <div class="portrait-layer portrait-nameplate">
-                      <div class="nameplate-text">
-                        <strong>Anurag Pandey</strong>
-                        <span class="mono">AI &amp; ML Engineer &middot; '27</span>
-                      </div>
-                      <button
-                        type="button"
-                        class="portrait-flip-btn"
-                        id="portrait-flip-to-back"
-                        aria-label="Flip portrait card to view credentials"
-                        aria-pressed="false"
-                        title="Flip card"
-                      >
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
-                          <path d="M3 3v5h5"></path>
-                        </svg>
-                      </button>
-                    </div>
-                  </div>
-
-                  <!-- Back Face: Brushed Titanium Credentials Pass -->
-                  <div class="portrait-face portrait-face-back" id="portrait-back" aria-hidden="true" inert>
-                    <div class="pass-glare" aria-hidden="true"></div>
-                    <div class="pass-head">
-                      <div>
-                        <span class="pass-eyebrow mono">Credentials Pass</span>
-                        <strong class="pass-title">Anurag Pandey</strong>
-                      </div>
-                      <button
-                        type="button"
-                        class="portrait-flip-btn"
-                        id="portrait-flip-to-front"
-                        aria-label="Flip card back to portrait"
-                        aria-pressed="true"
-                        title="Back to portrait"
-                      >
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M21 12a9 9 0 1 1-3-6.7L21 8"></path>
-                          <path d="M21 3v5h-5"></path>
-                        </svg>
-                      </button>
-                    </div>
-
-                    <dl class="pass-ledger">
-                      <div>
-                        <dt class="mono">Degree</dt>
-                        <dd>B.Tech CSE (AI &amp; ML)</dd>
-                      </div>
-                      <div>
-                        <dt class="mono">University</dt>
-                        <dd>K. R. Mangalam Univ &middot; '27</dd>
-                      </div>
-                      <div>
-                        <dt class="mono">CGPA</dt>
-                        <dd class="pass-accent">8.5 / 10.0</dd>
-                      </div>
-                      <div>
-                        <dt class="mono">Honor</dt>
-                        <dd>1st Prize &middot; HACK4 Kaggle</dd>
-                      </div>
-                      <div>
-                        <dt class="mono">Experience</dt>
-                        <dd>C-DAC &middot; MS/SAP &middot; MMT</dd>
-                      </div>
-                      <div>
-                        <dt class="mono">Activity</dt>
-                        <dd><span id="pass-lc-count">145</span> LeetCode &middot; <span id="pass-gh-count">36</span> Repos</dd>
-                      </div>
-                    </dl>
-
-                    <div class="pass-footer">
-                      <span class="pass-mail mono">anurag637@zohomail.in</span>
-                      <div class="pass-links mono">
-                        <a href="https://github.com/Anurag637" target="_blank" rel="noreferrer">GitHub ↗</a>
-                        <a href="https://www.linkedin.com/in/anurag637/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-                        <a href="Anurag_Pandey_Resume.pdf" download="Anurag_Pandey_Resume.pdf">PDF ↓</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+          <!-- True WebGL 3D Depth-Map Portrait Sculpture (Depth Anything V2) -->
+          <div class="p3d-col">
+            <div class="p3d-stage" id="portrait3d-stage" data-mode="sculpt" aria-label="Interactive 3D portrait of Anurag Pandey generated from real depth estimation">
+              <div class="p3d-aura" aria-hidden="true"></div>
+              <img
+                src="assets/anurag_portrait.webp"
+                alt="Portrait of Anurag Pandey, AI and Machine Learning Engineer"
+                width="937"
+                height="960"
+                class="p3d-fallback"
+                id="portrait3d-fallback"
+              />
+              <canvas
+                id="portrait3d-canvas"
+                class="p3d-canvas"
+                role="img"
+                aria-label="Interactive 3D depth-sculpted bust of Anurag Pandey with Sculpt, Point Cloud, and LiDAR Scan modes"
+              ></canvas>
+              <span class="p3d-corner p3d-corner-tl mono" aria-hidden="true">DEPTH-AI &middot; V2</span>
+              <span class="p3d-corner p3d-corner-tr mono" aria-hidden="true"><span class="live-dot"></span>REAL 3D</span>
             </div>
 
-            <div class="portrait-caption mono">
-              <span class="caption-desktop">Move cursor for 3D depth &middot; Click card to flip</span>
-              <span class="caption-mobile">Tap card to flip for credentials</span>
+            <div class="p3d-controls" role="tablist" aria-label="3D portrait render mode">
+              <button type="button" class="p3d-mode-btn active mono" role="tab" aria-selected="true" data-mode="sculpt">Sculpt</button>
+              <button type="button" class="p3d-mode-btn mono" role="tab" aria-selected="false" data-mode="particles">Point Cloud</button>
+              <button type="button" class="p3d-mode-btn mono" role="tab" aria-selected="false" data-mode="lidar">LiDAR Scan</button>
             </div>
+
+            <p class="p3d-hint mono">Drag to orbit in 3D &middot; Move cursor to relight</p>
           </div>
         </div>
 
