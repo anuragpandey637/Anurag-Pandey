@@ -1,10 +1,17 @@
 {
-  "generated_at": "2026-12-29",
+  "generated_at": "2026-12-30",
   "github": {
     "login": "Anurag637",
     "public_repos": 36,
     "html_url": "https://github.com/Anurag637",
     "recent_repos": [
+      {
+        "name": "Deepfake-Detection",
+        "language": "TypeScript",
+        "stars": 1,
+        "url": "https://github.com/Anurag637/Deepfake-Detection",
+        "updated_at": "2026-12-29"
+      },
       {
         "name": "QChat",
         "language": "Python",
@@ -39,19 +46,12 @@
         "stars": 0,
         "url": "https://github.com/Anurag637/Solver-Standalone",
         "updated_at": "2026-10-20"
-      },
-      {
-        "name": "devops-demo",
-        "language": "HTML",
-        "stars": 0,
-        "url": "https://github.com/Anurag637/devops-demo",
-        "updated_at": "2026-10-06"
       }
     ]
   },
   "leetcode": {
     "username": "Anurag637",
-    "ranking": 1259526,
+    "ranking": 1260147,
     "total": 145,
     "easy": 73,
     "medium": 64,
