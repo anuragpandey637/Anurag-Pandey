@@ -416,6 +416,7 @@ export function initPortrait3DEngine() {
   let startTime = performance.now();
   let ready = false;
   let rafId = null;
+  let isInView = true;
 
   function setMode(next) {
     mode = next;
@@ -624,8 +625,22 @@ export function initPortrait3DEngine() {
   }
 
   function loop(now) {
+    if (!isInView) {
+      rafId = null;
+      return;
+    }
     renderFrame((now - startTime) * 0.001);
     rafId = requestAnimationFrame(loop);
+  }
+
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    new IntersectionObserver(
+      (entries) => {
+        isInView = entries[0].isIntersecting;
+        if (isInView && ready && rafId === null) rafId = requestAnimationFrame(loop);
+      },
+      { threshold: 0.01 }
+    ).observe(stage);
   }
 
   // --- Pointer / Orbit Drag Handling ---

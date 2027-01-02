@@ -277,7 +277,7 @@
                 </div>
                 <h3 class="card-title">LLM Inference Gateway &amp; Prompt Router (QChat)</h3>
                 <p class="card-desc">
-                  Built with FastAPI, Python, and Hugging Face Transformers for smart request routing, live SSE streaming, automatic failover, caching, and monitoring across Gemini, Groq, OpenRouter, Hugging Face, and local models — deployed on Vercel.
+                  FastAPI + web AI gateway routing across Gemini, Groq, OpenRouter, Hugging Face, and local models (Ollama, LM Studio, llama.cpp) with SSE streaming, semantic caching, PII guardrails, circuit breakers, Arena benchmarks, and OpenAI <code>/v1/*</code> compatibility.
                 </p>
 
                 <div class="inline-flow mono" aria-label="QChat routing flow">
@@ -327,7 +327,7 @@
                   <li>OpenAPI / CORS</li>
                 </ul>
                 <div class="card-actions">
-                  <a href="https://screensolver-api.onrender.com/" target="_blank" rel="noreferrer" class="btn btn-sm btn-primary">Live API ↗</a>
+                  <a href="https://solver-backend-a2ij.onrender.com/" target="_blank" rel="noreferrer" class="btn btn-sm btn-primary">Live API ↗</a>
                   <a href="https://github.com/Anurag637/Solver-Standalone" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">Source Code ↗</a>
                   <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="solver-standalone">Architecture Brief</button>
                 </div>
@@ -352,68 +352,45 @@
             </div>
           </article>
 
-          <!-- 03: DEEPFAKE DETECTION (CUSTOM CONCEPTUAL ARCHITECTURE SVG) -->
+          <!-- 03: VERILENS AI (UPGRADED DEEPFAKE DETECTION — LIVE VERCEL + HF SPACE) -->
           <article class="bento-card reveal" id="project-deepfake">
             <div class="split-2 split-reverse-desktop">
-              <div class="svg-panel" aria-label="Conceptual Deepfake CNN pipeline illustration">
-                <div class="api-panel-head mono">
-                  <span>CNN Forensics Pipeline</span>
-                  <span class="api-meta">Conceptual Architecture</span>
+              <div class="device-frame">
+                <div class="window-chrome">
+                  <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="win-url mono">deepfake-detection-steel.vercel.app</span>
+                  <span class="win-live mono"><span class="live-dot" aria-hidden="true"></span>Live</span>
                 </div>
-                <svg viewBox="0 0 420 198" class="mini-arch-svg" role="img" aria-label="Deepfake pipeline from DFDC and FaceForensics++ video frames through OpenCV face crop and TensorFlow CNN to FastAPI and Streamlit">
-                  <rect x="14" y="24" width="88" height="118" rx="10" class="diag-box" />
-                  <rect x="26" y="38" width="64" height="38" rx="5" class="diag-inner" />
-                  <rect x="26" y="84" width="64" height="38" rx="5" class="diag-inner" />
-                  <text x="58" y="162" class="diag-lbl" text-anchor="middle">Datasets</text>
-                  <text x="58" y="177" class="diag-sub" text-anchor="middle">DFDC / FF++</text>
-
-                  <line x1="102" y1="83" x2="122" y2="83" class="diag-line" />
-
-                  <rect x="122" y="24" width="90" height="118" rx="10" class="diag-box" />
-                  <rect x="142" y="50" width="50" height="66" rx="18" class="diag-roi" />
-                  <path d="M136 48 v-8 h8 M198 48 v-8 h-8 M136 118 v8 h8 M198 118 v8 h-8" class="diag-bracket" fill="none" />
-                  <text x="167" y="162" class="diag-lbl" text-anchor="middle">OpenCV</text>
-                  <text x="167" y="177" class="diag-sub" text-anchor="middle">Face ROI</text>
-
-                  <line x1="212" y1="83" x2="232" y2="83" class="diag-line" />
-
-                  <rect x="232" y="24" width="86" height="118" rx="10" class="diag-box diag-accent" />
-                  <rect x="246" y="44" width="58" height="12" rx="3" class="diag-layer" />
-                  <rect x="250" y="64" width="50" height="12" rx="3" class="diag-layer" />
-                  <rect x="254" y="84" width="42" height="12" rx="3" class="diag-layer" />
-                  <rect x="258" y="104" width="34" height="12" rx="3" class="diag-layer-hi" />
-                  <text x="275" y="162" class="diag-lbl" text-anchor="middle">CNN Model</text>
-                  <text x="275" y="177" class="diag-sub" text-anchor="middle">TensorFlow</text>
-
-                  <line x1="318" y1="83" x2="338" y2="83" class="diag-line" />
-
-                  <rect x="338" y="38" width="68" height="40" rx="8" class="diag-box" />
-                  <text x="372" y="62" class="diag-lbl-sm" text-anchor="middle">FastAPI</text>
-                  <rect x="338" y="88" width="68" height="40" rx="8" class="diag-box diag-emerald" />
-                  <text x="372" y="112" class="diag-lbl-sm" text-anchor="middle">Streamlit</text>
-                  <text x="372" y="162" class="diag-lbl" text-anchor="middle">Serving</text>
-                  <text x="372" y="177" class="diag-sub" text-anchor="middle">API + UI</text>
-                </svg>
+                <img
+                  src="assets/verilens_preview.webp"
+                  alt="Live VeriLens AI interface showing Original vs Attention Heatmap comparison slider and multi-model deepfake ensemble scores across CF-ViT, SigLIP-512, ViT-v2, and Swin-SDXL"
+                  width="2160"
+                  height="1283"
+                  loading="lazy"
+                  class="device-img"
+                />
               </div>
 
               <div class="card-body">
                 <div class="card-top mono">
-                  <span>03 &middot; Feb 2025 – May 2025</span>
-                  <span class="neutral-pill">DFDC &amp; FaceForensics++</span>
+                  <span>03 &middot; Upgraded Dec 2026</span>
+                  <span class="status-pill"><span class="live-dot" aria-hidden="true"></span>Vercel + HF ZeroGPU</span>
                 </div>
-                <h3 class="card-title">Deepfake Detection System</h3>
+                <h3 class="card-title">VeriLens AI — Multimodal Deepfake Forensics</h3>
                 <p class="card-desc">
-                  CNN-based video deepfake detector built with Python, Deep Learning, OpenCV, TensorFlow, FastAPI, and Streamlit. Preprocesses face regions to identify spatial manipulation artifacts across DFDC and FaceForensics++ datasets.
+                  Upgraded from the DFDC / FF++ Keras CNN prototype into a full-stack forensics studio for images, videos, audio, and live webcams — combining a 4-model vision ensemble (CF-ViT, SigLIP-512, ViT-v2, Swin-SDXL), OpenCV YuNet face-crop scoring, PyAV + Wav2Vec2 spoof checks, saliency heatmaps, ELA / FFT / C2PA forensics, and PDF dossiers.
                 </p>
                 <ul class="chip-row mono">
-                  <li>Python</li>
-                  <li>TensorFlow</li>
-                  <li>OpenCV</li>
-                  <li>Deep Learning</li>
+                  <li>React 19</li>
+                  <li>TypeScript</li>
                   <li>FastAPI</li>
-                  <li>Streamlit</li>
+                  <li>PyTorch</li>
+                  <li>OpenCV YuNet</li>
+                  <li>Wav2Vec2</li>
                 </ul>
                 <div class="card-actions">
+                  <a href="https://deepfake-detection-steel.vercel.app/" target="_blank" rel="noreferrer" class="btn btn-sm btn-primary">Live Web App ↗</a>
+                  <a href="https://shiva-1pandey-verilens-ai.hf.space" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">HF Space ↗</a>
                   <a href="https://github.com/Anurag637/Deepfake-Detection" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">Source Code ↗</a>
                   <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="deepfake-detection">Architecture Brief</button>
                 </div>
@@ -421,42 +398,55 @@
             </div>
           </article>
 
-          <!-- 04 & 05: DISTINCT COMPACT EDITORIAL CARDS -->
-          <div class="pair-grid" id="project-nlp">
-            <article class="bento-card bento-compact reveal">
-              <div>
+          <!-- 04: TALENTRANK PRO (UPGRADED RESUME SCREENING & RANKING — RENDER LIVE) -->
+          <article class="bento-card reveal" id="project-talentrank">
+            <div class="split-2">
+              <div class="card-body">
                 <div class="card-top mono">
-                  <span>04 &middot; Feb 2025 – Mar 2025</span>
-                  <span class="neutral-pill">Microsoft &amp; SAP</span>
+                  <span>04 &middot; Upgraded Dec 2026</span>
+                  <span class="status-pill"><span class="live-dot" aria-hidden="true"></span>Render Live</span>
                 </div>
-                <h3 class="card-title">Resume Screening &amp; Ranking System</h3>
+                <h3 class="card-title">TalentRank Pro — Resume Screening &amp; Ranking</h3>
                 <p class="card-desc">
-                  NLP-based candidate screening and ranking engine developed during the Edunet Foundation TechSaksham AI Internship covering preprocessing, similarity scoring, model evaluation, and deployment.
+                  Transformed from the Microsoft &amp; SAP TechSaksham Streamlit prototype into a free, multi-tenant FastAPI + SQLAlchemy 2.0 (SQLite / PostgreSQL) platform featuring PyMuPDF &amp; DOCX parsing, 163 canonical skills, 5-signal hybrid NLP scoring, Blind Screening Mode, RBAC workspaces, API keys, and CSV/HTML/JSON/XLSX/PDF exports.
                 </p>
-                <div class="mini-visual" aria-hidden="true">
-                  <div class="rank-bars">
-                    <span style="width: 92%"></span>
-                    <span style="width: 74%"></span>
-                    <span style="width: 56%"></span>
-                  </div>
-                  <p class="mono mini-cap">Resume Parse &rarr; NLP Features &rarr; Ranked Output</p>
-                </div>
-              </div>
-              <div>
                 <ul class="chip-row mono">
                   <li>Python</li>
-                  <li>NLP</li>
-                  <li>Scikit-learn</li>
+                  <li>FastAPI</li>
+                  <li>SQLAlchemy 2.0</li>
+                  <li>Hybrid NLP</li>
+                  <li>PyMuPDF</li>
+                  <li>PostgreSQL</li>
                 </ul>
                 <div class="card-actions">
-                  <a href="https://github.com/Anurag637/Resume-Ranking" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">Source Code ↗</a>
+                  <a href="https://talentrank-pro.onrender.com" target="_blank" rel="noreferrer" class="btn btn-sm btn-primary">Live App ↗</a>
+                  <a href="https://github.com/Anurag637/Resume-Screening-and-Ranking" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">Source Code ↗</a>
                   <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="resume-ranking">Design Doc</button>
                 </div>
               </div>
-            </article>
 
-            <article class="bento-card bento-compact reveal">
-              <div>
+              <div class="device-frame">
+                <div class="window-chrome">
+                  <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                  <span class="win-url mono">talentrank-pro.onrender.com</span>
+                  <span class="win-live mono"><span class="live-dot" aria-hidden="true"></span>Live</span>
+                </div>
+                <img
+                  src="assets/talentrank_preview.webp"
+                  alt="Live TalentRank Pro Resume Screening and Ranking web app showing 5-signal NLP engine, 163 canonical skills taxonomy, Blind Mode, and free sandbox demo"
+                  width="2160"
+                  height="1283"
+                  loading="lazy"
+                  class="device-img"
+                />
+              </div>
+            </div>
+          </article>
+
+          <!-- 05: SPAM EMAIL CLASSIFICATION SYSTEM -->
+          <article class="bento-card reveal" id="project-nlp">
+            <div class="split-2">
+              <div class="card-body">
                 <div class="card-top mono">
                   <span>05 &middot; June 2024 – July 2024</span>
                   <span class="neutral-pill">C-DAC Noida</span>
@@ -465,19 +455,6 @@
                 <p class="card-desc">
                   End-to-end NLP classification pipeline built during C-DAC Data Science Internship using tokenization and TF-IDF vectorization, evaluating Logistic Regression and SVM inside an interactive Streamlit web app.
                 </p>
-                <div class="mini-visual" aria-hidden="true">
-                  <div class="branch-pills mono">
-                    <span>TF-IDF</span>
-                    <i>&rarr;</i>
-                    <span class="b-hi">LogReg</span>
-                    <span class="b-hi">SVM</span>
-                    <i>&rarr;</i>
-                    <span>Streamlit</span>
-                  </div>
-                  <p class="mono mini-cap">Comparative Evaluation &amp; Live Web Classifier</p>
-                </div>
-              </div>
-              <div>
                 <ul class="chip-row mono">
                   <li>Python</li>
                   <li>TF-IDF</li>
@@ -485,12 +462,24 @@
                   <li>Streamlit</li>
                 </ul>
                 <div class="card-actions">
-                  <a href="https://github.com/Anurag637" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">GitHub Profile ↗</a>
+                  <a href="https://github.com/Anurag637/Email-Spam-Detector" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">Source Code ↗</a>
                   <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="spam-classification">Model Comparison</button>
                 </div>
               </div>
-            </article>
-          </div>
+
+              <div class="mini-visual" aria-hidden="true">
+                <div class="branch-pills mono">
+                  <span>TF-IDF</span>
+                  <i>&rarr;</i>
+                  <span class="b-hi">LogReg</span>
+                  <span class="b-hi">SVM</span>
+                  <i>&rarr;</i>
+                  <span>Streamlit</span>
+                </div>
+                <p class="mono mini-cap">Comparative Evaluation &amp; Live Web Classifier</p>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -642,11 +631,11 @@
               </a>
               <a href="https://github.com/Anurag637/Deepfake-Detection" target="_blank" rel="noreferrer" class="repo-tile">
                 <div class="repo-tile-head"><strong>Deepfake-Detection</strong><span>↗</span></div>
-                <p class="mono">TensorFlow &middot; OpenCV</p>
+                <p class="mono">VeriLens AI &middot; React &middot; PyTorch</p>
               </a>
-              <a href="https://github.com/Anurag637/Resume-Ranking" target="_blank" rel="noreferrer" class="repo-tile">
-                <div class="repo-tile-head"><strong>Resume-Ranking</strong><span>↗</span></div>
-                <p class="mono">Python &middot; Scikit-learn</p>
+              <a href="https://github.com/Anurag637/Resume-Screening-and-Ranking" target="_blank" rel="noreferrer" class="repo-tile">
+                <div class="repo-tile-head"><strong>Resume-Screening-and-Ranking</strong><span>↗</span></div>
+                <p class="mono">TalentRank Pro &middot; FastAPI</p>
               </a>
             </div>
           </div>
@@ -977,9 +966,10 @@
           <div class="resume-block">
             <h4>Projects</h4>
             <ul class="bullet-list">
-              <li><strong>LLM Inference Gateway &amp; Prompt Router (QChat):</strong> FastAPI + Hugging Face Transformers request routing, caching, and monitoring (<a href="https://qchat-eta.vercel.app/" target="_blank" rel="noreferrer">qchat-eta.vercel.app</a>).</li>
-              <li><strong>Solver-Standalone:</strong> Asynchronous FastAPI vision &amp; OCR microservice deployed on Render Cloud.</li>
-              <li><strong>Deepfake Detection System:</strong> TensorFlow CNN + OpenCV pipeline evaluated on DFDC &amp; FaceForensics++, served via FastAPI &amp; Streamlit.</li>
+              <li><strong>LLM Inference Gateway &amp; Prompt Router (QChat):</strong> FastAPI multi-provider &amp; local LLM gateway with semantic caching, circuit breakers, and SSE streaming (<a href="https://qchat-eta.vercel.app/" target="_blank" rel="noreferrer">qchat-eta.vercel.app</a>).</li>
+              <li><strong>Solver-Standalone:</strong> Asynchronous FastAPI vision &amp; OCR microservice deployed on Render Cloud (<a href="https://solver-backend-a2ij.onrender.com/" target="_blank" rel="noreferrer">solver-backend-a2ij.onrender.com</a>).</li>
+              <li><strong>VeriLens AI (Deepfake-Detection):</strong> Multimodal deepfake forensics studio (React 19, TypeScript, FastAPI, PyTorch ensemble, YuNet, Wav2Vec2) live on <a href="https://deepfake-detection-steel.vercel.app/" target="_blank" rel="noreferrer">Vercel</a> &amp; <a href="https://shiva-1pandey-verilens-ai.hf.space" target="_blank" rel="noreferrer">Hugging Face Spaces</a>.</li>
+              <li><strong>TalentRank Pro (Resume-Screening-and-Ranking):</strong> Free multi-tenant FastAPI + SQLAlchemy 2.0 resume ranking platform with 163 canonical skills, 5-signal hybrid NLP, and Blind Mode (<a href="https://talentrank-pro.onrender.com" target="_blank" rel="noreferrer">talentrank-pro.onrender.com</a>).</li>
             </ul>
           </div>
 

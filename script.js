@@ -25,9 +25,9 @@ const PROJECTS = {
     tradeoff:
       "Centralized FastAPI routing logic, request caching, and monitoring controls in one proxy layer paired with an interactive Playground UI.",
     highlights: [
-      "Developed with Python, FastAPI, and Hugging Face Transformers.",
-      "Live QChat 3.1 interface (qchat-eta.vercel.app) with Auto-Route smart routing, SSE streaming, automatic failover, and Developer Workbench.",
-      "Supports Google Gemini, Groq, OpenRouter, Hugging Face, and local models with Guest/Demo mode."
+      "Routes across Google Gemini, Groq, OpenRouter, Hugging Face Router, and local models (Ollama, LM Studio, llama.cpp, vLLM).",
+      "Includes SSE streaming, semantic caching, PII guardrails, circuit breakers, Arena benchmarks, and OpenAI /v1/* SDK compatibility.",
+      "Live QChat 3.1 interface deployed at qchat-eta.vercel.app with multi-tenant isolation and Developer Workbench."
     ],
     repoUrl: "https://github.com/Anurag637/QChat",
     cloneUrl: "https://github.com/Anurag637/QChat.git",
@@ -56,57 +56,59 @@ const PROJECTS = {
     ],
     repoUrl: "https://github.com/Anurag637/Solver-Standalone",
     cloneUrl: "https://github.com/Anurag637/Solver-Standalone.git",
-    demoUrl: "https://screensolver-api.onrender.com/"
+    demoUrl: "https://solver-backend-a2ij.onrender.com/"
   },
   "deepfake-detection": {
-    eyebrow: "03 / Computer Vision",
-    title: "Deepfake Detection System (DFDC & FaceForensics++)",
+    eyebrow: "03 / Multimodal Forensics Studio",
+    title: "VeriLens AI — Multimodal Deepfake Forensics",
     summary:
-      "CNN-based deepfake detection system built using Python, Deep Learning, OpenCV, TensorFlow, FastAPI, and Streamlit across the DFDC and FaceForensics++ datasets.",
+      "Upgraded from the DFDC / FaceForensics++ Keras CNN prototype into a full-stack React 19 + TypeScript + FastAPI + PyTorch multimodal deepfake forensics platform for images, videos, audio clips, and live webcams.",
     pipeline: [
-      "DFDC / FF++ Datasets",
-      "OpenCV Face Alignment",
-      "TensorFlow CNN",
-      "FastAPI Endpoint",
-      "Streamlit Inspector"
+      "Media Upload / Webcam",
+      "OpenCV YuNet Face ROI",
+      "4-Model Vision + Wav2Vec2",
+      "Saliency, ELA & 2D FFT",
+      "PDF Evidence Dossier"
     ],
     problem:
-      "Unaligned video frames and background compression noise obscure facial manipulation artifacts when classifying raw full frames.",
+      "Single-model classifiers miss localized face swaps, voice cloning, and subtle signal/compression tampering while giving opaque black-box verdicts.",
     tradeoff:
-      "Paired OpenCV frame extraction and face-region preprocessing with a TensorFlow CNN classifier, served through both FastAPI and Streamlit.",
+      "Combined a 4-architecture vision ensemble (CF-ViT, SigLIP-512, ViT-v2, Swin-SDXL), PyAV + Wav2Vec2 audio checks, classical forensics (ELA, 2D FFT, C2PA), and disagreement-aware scoring with scoped vl_live_* API keys.",
     highlights: [
-      "Developed and evaluated on DFDC and FaceForensics++ datasets.",
-      "Uses OpenCV preprocessing with a TensorFlow CNN architecture.",
-      "Exposed via both a FastAPI route and interactive Streamlit app."
+      "Live Vercel React UI (deepfake-detection-steel.vercel.app) wired to the Hugging Face ZeroGPU Space (shiva-1pandey-verilens-ai.hf.space).",
+      "Multi-user bcrypt/JWT auth, Recharts analytics, ReportLab PDF & JSON exports, and PyTorch Gradient×Input heatmaps.",
+      "Built with React 19, TypeScript, FastAPI, PyTorch CUDA (fp16), OpenCV YuNet CNN, PyAV, and Wav2Vec2."
     ],
     repoUrl: "https://github.com/Anurag637/Deepfake-Detection",
     cloneUrl: "https://github.com/Anurag637/Deepfake-Detection.git",
-    demoUrl: null
+    demoUrl: "https://deepfake-detection-steel.vercel.app/",
+    secondaryDemoUrl: "https://shiva-1pandey-verilens-ai.hf.space",
+    secondaryDemoLabel: "HF Space ↗"
   },
   "resume-ranking": {
-    eyebrow: "04 / Microsoft & SAP TechSaksham",
-    title: "Resume Screening & Ranking System",
+    eyebrow: "04 / Hiring Intelligence Platform",
+    title: "TalentRank Pro — Resume Screening & Ranking",
     summary:
-      "NLP-based Resume Screening and Ranking System developed during the Edunet Foundation TechSaksham internship (in collaboration with Microsoft & SAP) using Python, NLP, and Scikit-learn.",
+      "Transformed from the Edunet Foundation TechSaksham (Microsoft & SAP) Streamlit prototype into a 100% free, multi-tenant FastAPI + SQLAlchemy 2.0 (SQLite / PostgreSQL) resume screening and ranking platform.",
     pipeline: [
-      "Resume Input",
-      "Text Preprocessing",
-      "NLP Vectorization",
-      "Scikit-learn Ranking",
-      "Evaluation"
+      "PyMuPDF & DOCX Parse",
+      "163-Skill Normalization",
+      "5-Signal Hybrid Engine",
+      "Blind Screening & RBAC",
+      "CSV / XLSX / PDF Export"
     ],
     problem:
-      "Manual screening across large resume batches is slow and inconsistent when matching candidate profiles to job descriptions.",
+      "Basic TF-IDF matching struggles with PDF tables, skill aliases (k8s, psql), overlapping experience, and unconscious PII bias across multi-recruiter workflows.",
     tradeoff:
-      "Implemented structured preprocessing, feature extraction, and Scikit-learn ranking with evaluation workflows and deployment.",
+      "Built a deterministic 5-signal hybrid ranker over 163 canonical skills with non-destructive Blind Screening Mode, org-scoped tenant isolation, and trp_live_* API keys.",
     highlights: [
-      "Built during the Edunet Foundation AI Internship (Microsoft & SAP TechSaksham).",
-      "Covered data preprocessing, model evaluation, and deployment.",
-      "Engineered using Python, NLP, and Scikit-learn."
+      "Deployed live on Render Cloud at talentrank-pro.onrender.com with public 6-resume sandbox demo and email auth.",
+      "Full multi-tenant RBAC (owner, admin, recruiter, viewer), SQLite/PostgreSQL portability, and 5 export formats (CSV, HTML, JSON, XLSX, PDF).",
+      "Canonical repo renamed to github.com/Anurag637/Resume-Screening-and-Ranking."
     ],
-    repoUrl: "https://github.com/Anurag637/Resume-Ranking",
-    cloneUrl: "https://github.com/Anurag637/Resume-Ranking.git",
-    demoUrl: null
+    repoUrl: "https://github.com/Anurag637/Resume-Screening-and-Ranking",
+    cloneUrl: "https://github.com/Anurag637/Resume-Screening-and-Ranking.git",
+    demoUrl: "https://talentrank-pro.onrender.com"
   },
   "spam-classification": {
     eyebrow: "05 / C-DAC Data Science Internship",
@@ -133,8 +135,8 @@ const PROJECTS = {
       "Compared Logistic Regression and SVM over TF-IDF text features.",
       "Shipped as an interactive live Streamlit web application."
     ],
-    repoUrl: "https://github.com/Anurag637",
-    cloneUrl: null,
+    repoUrl: "https://github.com/Anurag637/Email-Spam-Detector",
+    cloneUrl: "https://github.com/Anurag637/Email-Spam-Detector.git",
     demoUrl: null
   }
 };
@@ -382,6 +384,15 @@ function initDialogs() {
       a.className = "btn btn-sm btn-primary";
       a.textContent = "Open Live App ↗";
       linksEl.appendChild(a);
+    }
+    if (d.secondaryDemoUrl) {
+      const s = document.createElement("a");
+      s.href = d.secondaryDemoUrl;
+      s.target = "_blank";
+      s.rel = "noreferrer";
+      s.className = "btn btn-sm btn-secondary";
+      s.textContent = d.secondaryDemoLabel || "Mirror ↗";
+      linksEl.appendChild(s);
     }
     const repoA = document.createElement("a");
     repoA.href = d.repoUrl;
