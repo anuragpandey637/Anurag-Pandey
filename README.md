@@ -27,7 +27,7 @@ AI & Machine Learning Engineer building and deploying LLM routing gateways, mult
 
 ## Work Experience & Internships
 
-- **MAN MACHINE Technocrats Pvt. Ltd.** *(June 2026 – Sep 2026)* — **Machine Learning Intern**, Bangalore, India
+- **MAN MACHINE Technocrats Pvt. Ltd.** *(Jun 2026 – Nov 2026)* — **Machine Learning Intern**, Bangalore, India
 - **Edunet Foundation (Microsoft & SAP Collaboration)** *(Feb 2025 – March 2025)* — **AI Intern – TechSaksham Program**, Remote
 - **C-DAC (Centre for Development of Advanced Computing)** *(June 2024 – July 2024)* — **Data Science Intern**, Noida, India
 
@@ -35,8 +35,8 @@ AI & Machine Learning Engineer building and deploying LLM routing gateways, mult
 
 ## Education & Honors
 
-- **K. R. Mangalam University** *(2023 – 2027)* — B.Tech CSE (AI & ML), **CGPA: 8.5 / 10.0**, Gurugram
-- **LPM Public School** *(2022)* — Senior Secondary (Science), **79%**, Gorakhpur
+- **K. R. Mangalam University** *(2023 – 2027)* — B.Tech CSE (AI & ML), **CGPA: 9.0 / 10.0**, Gurugram
+- **LPM Public School** *(2022)* — Senior Secondary (Science), **80%**, Gorakhpur
 - **First Prize Winner — HACK4 Kaggle Hackathon** *(April 2025)*
 - **Certifications:** Oracle AI Foundations Associate (Sep 2025) · ISRO Data Processing & ML (Feb 2025) · Cognitive Class Prompt Engineering (Jan 2025) · IBM Data Analysis with Python (Nov 2023)
 
@@ -44,10 +44,10 @@ AI & Machine Learning Engineer building and deploying LLM routing gateways, mult
 
 ## Technical Skills
 
-- **Languages:** Python, TypeScript, Java, DSA, SQL, AWS (Basic)
-- **AI/ML:** PyTorch, TensorFlow, LLMs, RAG, Scikit-learn, NLP, OpenCV (YuNet), Wav2Vec2, Deep Learning
-- **Web, Data & APIs:** FastAPI, React 19, SQLAlchemy 2.0, PostgreSQL, SQLite, Streamlit, REST / OpenAPI
-- **Tools & Cloud:** Git, GitHub, Docker, Vercel, Render, Railway, HF Spaces, Power BI, VS Code, Jupyter
+- **Languages:** Python, TypeScript, Java, SQL, Data Structures & Algorithms
+- **AI / ML:** PyTorch, TensorFlow, Scikit-learn, Hugging Face Transformers, LLMs, RAG, AI Agents, Tool Calling, Prompt Engineering, NLP, Deep Learning, OpenCV (YuNet), Wav2Vec2
+- **Web & Data:** FastAPI, React 19, REST / OpenAPI, SQLAlchemy 2.0, PostgreSQL, SQLite, Streamlit, Matplotlib, Power BI
+- **Tools & Cloud:** Git, GitHub, Docker, Vercel, Render, Railway, HF Spaces, AWS (Basic), Jupyter, VS Code
 
 ---
 
