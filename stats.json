@@ -1,10 +1,53 @@
 {
-  "generated_at": "2027-01-01",
+  "generated_at": "2027-01-02",
   "github": {
     "login": "Anurag637",
     "public_repos": 36,
     "html_url": "https://github.com/Anurag637",
-    "recent_repos": []
+    "recent_repos": [
+      {
+        "name": "Resume-Screening-and-Ranking",
+        "language": "Python",
+        "stars": 0,
+        "url": "https://github.com/Anurag637/Resume-Screening-and-Ranking",
+        "updated_at": "2026-12-31"
+      },
+      {
+        "name": "Deepfake-Detection",
+        "language": "TypeScript",
+        "stars": 1,
+        "url": "https://github.com/Anurag637/Deepfake-Detection",
+        "updated_at": "2026-12-29"
+      },
+      {
+        "name": "QChat",
+        "language": "Python",
+        "stars": 1,
+        "url": "https://github.com/Anurag637/QChat",
+        "updated_at": "2026-12-15"
+      },
+      {
+        "name": "Quick-Bite",
+        "language": null,
+        "stars": 0,
+        "url": "https://github.com/Anurag637/Quick-Bite",
+        "updated_at": "2026-11-28"
+      },
+      {
+        "name": "Anurag637-AI-Based-Web-Application-Firewall",
+        "language": "HTML",
+        "stars": 0,
+        "url": "https://github.com/Anurag637/Anurag637-AI-Based-Web-Application-Firewall",
+        "updated_at": "2026-11-27"
+      },
+      {
+        "name": "cynbit-ai-architect",
+        "language": "Python",
+        "stars": 0,
+        "url": "https://github.com/Anurag637/cynbit-ai-architect",
+        "updated_at": "2026-10-20"
+      }
+    ]
   },
   "leetcode": {
     "username": "Anurag637",
