@@ -262,10 +262,10 @@
                   <span class="win-live mono"><span class="live-dot" aria-hidden="true"></span>Live</span>
                 </div>
                 <img
-                  src="assets/qchat_preview.png"
+                  src="assets/qchat_preview.webp"
                   alt="Live QChat 3.1 Multi-Provider and Local LLM Harness showing Auto-Route smart router, SSE streaming controls, and Developer Workbench"
-                  width="2160"
-                  height="1283"
+                  width="1140"
+                  height="677"
                   class="device-img"
                 />
               </div>
@@ -290,11 +290,17 @@
                   <span class="flow-end">LLM Dispatch</span>
                 </div>
 
+                <div class="metric-strip mono" aria-label="Verified QChat repository facts">
+                  <span><strong>5</strong> Provider Backends</span>
+                  <span><strong>10</strong> Pytest Suites</span>
+                  <span><strong>/v1/*</strong> OpenAI Compat</span>
+                </div>
+
                 <ul class="chip-row mono">
                   <li>Python</li>
                   <li>FastAPI</li>
-                  <li>HF Transformers</li>
-                  <li>Caching</li>
+                  <li>Ollama / Local LLM</li>
+                  <li>Semantic Cache</li>
                   <li>Vercel</li>
                 </ul>
 
@@ -307,52 +313,7 @@
             </div>
           </article>
 
-          <!-- 02: SOLVER-STANDALONE (STRIPE/RESEND-STYLE API INSPECTOR) -->
-          <article class="bento-card reveal" id="project-solver">
-            <div class="split-2">
-              <div class="card-body">
-                <div class="card-top mono">
-                  <span>02 &middot; Microservice API</span>
-                  <span class="status-pill"><span class="live-dot" aria-hidden="true"></span>Render Live</span>
-                </div>
-                <h3 class="card-title">Solver-Standalone — Vision &amp; OCR API</h3>
-                <p class="card-desc">
-                  Asynchronous FastAPI microservice built for screen capture ingestion and automated visual reasoning. Decouples image preprocessing and OCR extraction from upstream multimodal model inference behind typed OpenAPI contracts.
-                </p>
-                <ul class="chip-row mono">
-                  <li>Python</li>
-                  <li>FastAPI</li>
-                  <li>Uvicorn ASGI</li>
-                  <li>Vision OCR</li>
-                  <li>OpenAPI / CORS</li>
-                </ul>
-                <div class="card-actions">
-                  <a href="https://solver-backend-a2ij.onrender.com/" target="_blank" rel="noreferrer" class="btn btn-sm btn-primary">Live API ↗</a>
-                  <a href="https://github.com/Anurag637/Solver-Standalone" target="_blank" rel="noreferrer" class="btn btn-sm btn-secondary">Source Code ↗</a>
-                  <button type="button" class="btn btn-sm btn-ghost open-case-btn" data-project="solver-standalone">Architecture Brief</button>
-                </div>
-              </div>
-
-              <div class="api-panel mono" aria-label="Conceptual Solver-Standalone FastAPI pipeline">
-                <div class="api-panel-head">
-                  <span><strong class="tk-method">POST</strong> /solve</span>
-                  <span class="api-meta">Conceptual Schema</span>
-                </div>
-                <pre class="api-code"><code><span class="tk-comment">// 1. Client sends screen region</span>
-{
-  <span class="tk-key">"source"</span>: <span class="tk-str">"high_dpi_capture"</span>,
-  <span class="tk-key">"pipeline"</span>: [<span class="tk-str">"ocr"</span>, <span class="tk-str">"vision_router"</span>]
-}
-
-<span class="tk-comment">// 2. Decoupled FastAPI ASGI flow</span>
-<span class="tk-ok">Screen Buffer</span> &rarr; <span class="tk-ok">Async Router</span>
-  &rarr; <span class="tk-path">OCR Preparse</span> &rarr; <span class="tk-path">Model Dispatch</span>
-  &rarr; <span class="tk-ok">200 OK Typed JSON + CORS</span></code></pre>
-              </div>
-            </div>
-          </article>
-
-          <!-- 03: VERILENS AI (UPGRADED DEEPFAKE DETECTION — LIVE VERCEL + HF SPACE) -->
+          <!-- 02: VERILENS AI (UPGRADED DEEPFAKE DETECTION — LIVE VERCEL + HF SPACE) -->
           <article class="bento-card reveal" id="project-deepfake">
             <div class="split-2 split-reverse-desktop">
               <div class="device-frame">
@@ -364,8 +325,8 @@
                 <img
                   src="assets/verilens_preview.webp"
                   alt="Live VeriLens AI interface showing Original vs Attention Heatmap comparison slider and multi-model deepfake ensemble scores across CF-ViT, SigLIP-512, ViT-v2, and Swin-SDXL"
-                  width="2160"
-                  height="1283"
+                  width="1140"
+                  height="677"
                   loading="lazy"
                   class="device-img"
                 />
@@ -373,13 +334,18 @@
 
               <div class="card-body">
                 <div class="card-top mono">
-                  <span>03 &middot; Upgraded Dec 2026</span>
+                  <span>02 &middot; Upgraded Dec 2026</span>
                   <span class="status-pill"><span class="live-dot" aria-hidden="true"></span>Vercel + HF ZeroGPU</span>
                 </div>
                 <h3 class="card-title">VeriLens AI — Multimodal Deepfake Forensics</h3>
                 <p class="card-desc">
                   Upgraded from the DFDC / FF++ Keras CNN prototype into a full-stack forensics studio for images, videos, audio, and live webcams — combining a 4-model vision ensemble (CF-ViT, SigLIP-512, ViT-v2, Swin-SDXL), OpenCV YuNet face-crop scoring, PyAV + Wav2Vec2 spoof checks, saliency heatmaps, ELA / FFT / C2PA forensics, and PDF dossiers.
                 </p>
+                <div class="metric-strip mono" aria-label="Verified VeriLens AI architecture facts">
+                  <span><strong>4</strong> Vision Models</span>
+                  <span><strong>4</strong> Modalities</span>
+                  <span><strong>PDF / JSON</strong> Dossiers</span>
+                </div>
                 <ul class="chip-row mono">
                   <li>React 19</li>
                   <li>TypeScript</li>
@@ -398,18 +364,23 @@
             </div>
           </article>
 
-          <!-- 04: TALENTRANK PRO (UPGRADED RESUME SCREENING & RANKING — RENDER LIVE) -->
+          <!-- 03: TALENTRANK PRO (UPGRADED RESUME SCREENING & RANKING — RENDER LIVE) -->
           <article class="bento-card reveal" id="project-talentrank">
             <div class="split-2">
               <div class="card-body">
                 <div class="card-top mono">
-                  <span>04 &middot; Upgraded Dec 2026</span>
+                  <span>03 &middot; Upgraded Dec 2026</span>
                   <span class="status-pill"><span class="live-dot" aria-hidden="true"></span>Render Live</span>
                 </div>
                 <h3 class="card-title">TalentRank Pro — Resume Screening &amp; Ranking</h3>
                 <p class="card-desc">
                   Transformed from the Microsoft &amp; SAP TechSaksham Streamlit prototype into a free, multi-tenant FastAPI + SQLAlchemy 2.0 (SQLite / PostgreSQL) platform featuring PyMuPDF &amp; DOCX parsing, 163 canonical skills, 5-signal hybrid NLP scoring, Blind Screening Mode, RBAC workspaces, API keys, and CSV/HTML/JSON/XLSX/PDF exports.
                 </p>
+                <div class="metric-strip mono" aria-label="Verified TalentRank Pro platform facts">
+                  <span><strong>163</strong> Canonical Skills</span>
+                  <span><strong>5-Signal</strong> Hybrid NLP</span>
+                  <span><strong>100</strong> Resumes / Batch</span>
+                </div>
                 <ul class="chip-row mono">
                   <li>Python</li>
                   <li>FastAPI</li>
@@ -434,8 +405,8 @@
                 <img
                   src="assets/talentrank_preview.webp"
                   alt="Live TalentRank Pro Resume Screening and Ranking web app showing 5-signal NLP engine, 163 canonical skills taxonomy, Blind Mode, and free sandbox demo"
-                  width="2160"
-                  height="1283"
+                  width="1140"
+                  height="677"
                   loading="lazy"
                   class="device-img"
                 />
@@ -443,18 +414,23 @@
             </div>
           </article>
 
-          <!-- 05: SPAM EMAIL CLASSIFICATION SYSTEM -->
+          <!-- 04: SPAM EMAIL CLASSIFICATION SYSTEM -->
           <article class="bento-card reveal" id="project-nlp">
             <div class="split-2">
               <div class="card-body">
                 <div class="card-top mono">
-                  <span>05 &middot; June 2024 – July 2024</span>
+                  <span>04 &middot; June 2024 – July 2024</span>
                   <span class="neutral-pill">C-DAC Noida</span>
                 </div>
                 <h3 class="card-title">Spam Email Classification System</h3>
                 <p class="card-desc">
                   End-to-end NLP classification pipeline built during C-DAC Data Science Internship using tokenization and TF-IDF vectorization, evaluating Logistic Regression and SVM inside an interactive Streamlit web app.
                 </p>
+                <div class="metric-strip mono" aria-label="Verified spam classifier pipeline facts">
+                  <span><strong>2</strong> ML Classifiers</span>
+                  <span><strong>TF-IDF</strong> Features</span>
+                  <span><strong>Streamlit</strong> App</span>
+                </div>
                 <ul class="chip-row mono">
                   <li>Python</li>
                   <li>TF-IDF</li>
@@ -623,19 +599,19 @@
             <div class="repo-grid">
               <a href="https://github.com/Anurag637/QChat" target="_blank" rel="noreferrer" class="repo-tile">
                 <div class="repo-tile-head"><strong>QChat</strong><span>↗</span></div>
-                <p class="mono">FastAPI &middot; HF Transformers</p>
-              </a>
-              <a href="https://github.com/Anurag637/Solver-Standalone" target="_blank" rel="noreferrer" class="repo-tile">
-                <div class="repo-tile-head"><strong>Solver-Standalone</strong><span>↗</span></div>
-                <p class="mono">FastAPI &middot; Vision OCR</p>
+                <p class="mono">FastAPI &middot; 5 Providers &middot; Local LLM</p>
               </a>
               <a href="https://github.com/Anurag637/Deepfake-Detection" target="_blank" rel="noreferrer" class="repo-tile">
                 <div class="repo-tile-head"><strong>Deepfake-Detection</strong><span>↗</span></div>
-                <p class="mono">VeriLens AI &middot; React &middot; PyTorch</p>
+                <p class="mono">VeriLens AI &middot; React 19 &middot; PyTorch</p>
               </a>
               <a href="https://github.com/Anurag637/Resume-Screening-and-Ranking" target="_blank" rel="noreferrer" class="repo-tile">
                 <div class="repo-tile-head"><strong>Resume-Screening-and-Ranking</strong><span>↗</span></div>
-                <p class="mono">TalentRank Pro &middot; FastAPI</p>
+                <p class="mono">TalentRank Pro &middot; FastAPI &middot; Postgres</p>
+              </a>
+              <a href="https://github.com/Anurag637/Email-Spam-Detector" target="_blank" rel="noreferrer" class="repo-tile">
+                <div class="repo-tile-head"><strong>Email-Spam-Detector</strong><span>↗</span></div>
+                <p class="mono">Python &middot; TF-IDF &middot; SVM / LogReg</p>
               </a>
             </div>
           </div>
@@ -648,28 +624,28 @@
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
               Languages
             </h3>
-            <p>Python, Java, DSA, SQL, AWS (Basic)</p>
+            <p>Python, TypeScript, Java, DSA, SQL, AWS (Basic)</p>
           </div>
           <div class="stack-col">
             <h3 class="stack-title mono">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg>
               AI &amp; ML
             </h3>
-            <p>LLMs, RAG, TensorFlow, Scikit-learn, NLP, Deep Learning, OpenCV, Matplotlib</p>
+            <p>PyTorch, TensorFlow, LLMs, RAG, Scikit-learn, NLP, OpenCV (YuNet), Wav2Vec2, Deep Learning</p>
           </div>
           <div class="stack-col">
             <h3 class="stack-title mono">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
-              Web &amp; APIs
+              Web, Data &amp; APIs
             </h3>
-            <p>FastAPI, Streamlit, Hugging Face Transformers, REST / OpenAPI</p>
+            <p>FastAPI, React 19, SQLAlchemy 2.0, PostgreSQL, SQLite, Streamlit, REST / OpenAPI</p>
           </div>
           <div class="stack-col">
             <h3 class="stack-title mono">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg>
               Tools &amp; Cloud
             </h3>
-            <p>Git, GitHub, Docker, Vercel, Render, Railway, Power BI, VS Code, Jupyter, PyCharm, NetBeans</p>
+            <p>Git, GitHub, Docker, Vercel, Render, Railway, HF Spaces, Power BI, VS Code, Jupyter</p>
           </div>
         </div>
       </section>
@@ -807,7 +783,7 @@
           <form class="bento-card contact-form reveal" id="contact-form" novalidate>
             <div class="form-head">
               <h3>Draft an Email</h3>
-              <p>Prepares your message and opens your default mail client.</p>
+              <p>Opens Gmail Web or your default mail client with your draft prefilled.</p>
             </div>
             <div class="form-row-2">
               <div class="form-field">
@@ -829,7 +805,8 @@
             </div>
             <div class="form-actions">
               <button type="submit" class="btn btn-primary btn-elevated">Open in Email App</button>
-              <button type="button" class="btn btn-secondary" id="contact-copy-draft-btn">Copy Draft</button>
+              <button type="button" class="btn btn-secondary" id="contact-gmail-btn">Open in Gmail ↗</button>
+              <button type="button" class="btn btn-ghost" id="contact-copy-draft-btn">Copy Draft</button>
             </div>
             <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
           </form>
@@ -927,7 +904,8 @@
           </div>
         </header>
 
-        <div class="dialog-body resume-doc">
+        <div class="dialog-body resume-doc" id="resume-doc-body">
+          <!-- RESUME_CONTENT_START -->
           <div class="resume-doc-head">
             <h2>Anurag Pandey</h2>
             <p>AI &amp; Machine Learning Engineer</p>
@@ -941,47 +919,48 @@
 
           <div class="resume-block">
             <h4>Summary</h4>
-            <p>AI &amp; Machine Learning Engineer with hands-on experience in developing and deploying AI/ML solutions using Python, NLP, Deep Learning, and LLM technologies. Experienced in building applications involving LLM systems, deepfake detection, resume screening, and machine learning model development.</p>
+            <p>AI &amp; Machine Learning Engineer with hands-on experience building and deploying LLM routing gateways, multimodal deepfake forensics studios, hybrid NLP ranking platforms, and FastAPI services using Python, PyTorch, TypeScript, and PostgreSQL.</p>
           </div>
 
           <div class="resume-block">
             <h4>Technical Skills</h4>
             <ul class="bullet-list">
-              <li><strong>Languages:</strong> Python, Java, DSA, SQL, AWS (Basic)</li>
-              <li><strong>AI/ML Frameworks:</strong> LLMs, RAG, TensorFlow, Scikit-learn, NLP, Deep Learning, Matplotlib</li>
-              <li><strong>Web &amp; Tools:</strong> FastAPI, Streamlit, Power BI, VS Code, Jupyter Notebook, PyCharm, Apache NetBeans</li>
-              <li><strong>Version Control &amp; Deployment:</strong> Git, GitHub, Vercel, Render, Railway, Docker</li>
+              <li><strong>Languages:</strong> Python, TypeScript, Java, DSA, SQL, AWS (Basic)</li>
+              <li><strong>AI / ML Frameworks:</strong> PyTorch, TensorFlow, LLMs, RAG, Scikit-learn, NLP, OpenCV (YuNet), Wav2Vec2, Deep Learning</li>
+              <li><strong>Web, Data &amp; APIs:</strong> FastAPI, React 19, SQLAlchemy 2.0, PostgreSQL, SQLite, Streamlit, REST / OpenAPI</li>
+              <li><strong>Tools &amp; Cloud:</strong> Git, GitHub, Docker, Vercel, Render, Railway, HF Spaces, Power BI, VS Code, Jupyter</li>
             </ul>
           </div>
 
           <div class="resume-block">
             <h4>Experience</h4>
             <ul class="bullet-list">
-              <li><strong>Machine Learning Intern — MAN MACHINE Technocrats Pvt. Ltd.</strong> (June 2026 – Sep 2026, Bangalore): Python ML models, preprocessing, feature engineering, model evaluation, and testing/debugging web ML workflows.</li>
-              <li><strong>AI Intern (TechSaksham) — Edunet Foundation &times; Microsoft &amp; SAP</strong> (Feb 2025 – Mar 2025, Remote): Resume Screening and Ranking System with Python, NLP, and Scikit-learn.</li>
-              <li><strong>Data Science Intern — C-DAC</strong> (June 2024 – July 2024, Noida): Spam email classifier (TF-IDF, tokenization, Logistic Regression &amp; SVM) deployed in Streamlit.</li>
+              <li><strong>Machine Learning Intern — MAN MACHINE Technocrats Pvt. Ltd.</strong> (June 2026 – Sep 2026, Bangalore, India): Developed machine learning models in Python covering data preprocessing, feature engineering, and model evaluation. Collaborated with the engineering team on testing, debugging, and improving ML workflows for software and web applications.</li>
+              <li><strong>AI Intern — TechSaksham Program — Edunet Foundation (in collaboration with Microsoft &amp; SAP)</strong> (Feb 2025 – Mar 2025, Remote): Developed a Resume Screening and Ranking System using Python, NLP, and Scikit-learn with preprocessing, evaluation, and deployment.</li>
+              <li><strong>Data Science Intern — C-DAC (Centre for Development of Advanced Computing)</strong> (June 2024 – July 2024, Noida, India): Built a spam email classification pipeline using NLP tokenization and TF-IDF vectorization; compared Logistic Regression and SVM models and deployed a live Streamlit web app.</li>
             </ul>
           </div>
 
           <div class="resume-block">
             <h4>Projects</h4>
             <ul class="bullet-list">
-              <li><strong>LLM Inference Gateway &amp; Prompt Router (QChat):</strong> FastAPI multi-provider &amp; local LLM gateway with semantic caching, circuit breakers, and SSE streaming (<a href="https://qchat-eta.vercel.app/" target="_blank" rel="noreferrer">qchat-eta.vercel.app</a>).</li>
-              <li><strong>Solver-Standalone:</strong> Asynchronous FastAPI vision &amp; OCR microservice deployed on Render Cloud (<a href="https://solver-backend-a2ij.onrender.com/" target="_blank" rel="noreferrer">solver-backend-a2ij.onrender.com</a>).</li>
-              <li><strong>VeriLens AI (Deepfake-Detection):</strong> Multimodal deepfake forensics studio (React 19, TypeScript, FastAPI, PyTorch ensemble, YuNet, Wav2Vec2) live on <a href="https://deepfake-detection-steel.vercel.app/" target="_blank" rel="noreferrer">Vercel</a> &amp; <a href="https://shiva-1pandey-verilens-ai.hf.space" target="_blank" rel="noreferrer">Hugging Face Spaces</a>.</li>
-              <li><strong>TalentRank Pro (Resume-Screening-and-Ranking):</strong> Free multi-tenant FastAPI + SQLAlchemy 2.0 resume ranking platform with 163 canonical skills, 5-signal hybrid NLP, and Blind Mode (<a href="https://talentrank-pro.onrender.com" target="_blank" rel="noreferrer">talentrank-pro.onrender.com</a>).</li>
+              <li><strong>QChat — Multi-Provider &amp; Local LLM Gateway:</strong> Engineered a FastAPI gateway routing across 5 provider backends (Gemini, Groq, OpenRouter, Hugging Face, Ollama/local) with SSE streaming, semantic caching, PII guardrails, circuit breakers, and OpenAI /v1/* compatibility. Added 10 pytest test suites, Arena benchmarks, multi-tenant isolation, and Developer Workbench UI deployed live on Vercel. (<a href="https://qchat-eta.vercel.app/" target="_blank" rel="noreferrer">qchat-eta.vercel.app</a>).</li>
+              <li><strong>VeriLens AI — Multimodal Deepfake Forensics:</strong> Upgraded from the DFDC / FaceForensics++ Keras CNN prototype into a full-stack forensics studio for image, video, audio, and live webcam analysis. Combined a 4-model vision ensemble (CF-ViT, SigLIP-512, ViT-v2, Swin-SDXL), YuNet face-crop scoring, Wav2Vec2 spoof checks, saliency heatmaps, ELA/FFT/C2PA forensics, and PDF/JSON dossiers across Vercel and HF ZeroGPU Spaces. (<a href="https://deepfake-detection-steel.vercel.app/" target="_blank" rel="noreferrer">deepfake-detection-steel.vercel.app</a>).</li>
+              <li><strong>TalentRank Pro — Resume Screening &amp; Ranking:</strong> Transformed the TechSaksham Streamlit prototype into a free, multi-tenant platform supporting up to 100 resumes per batch with PyMuPDF/DOCX parsing and 163 canonical skills. Built a 5-signal hybrid NLP ranker, Blind Screening Mode, RBAC workspaces, trp_live_* API keys, and CSV/HTML/JSON/XLSX/PDF exports deployed on Render Cloud. (<a href="https://talentrank-pro.onrender.com" target="_blank" rel="noreferrer">talentrank-pro.onrender.com</a>).</li>
+              <li><strong>Email-Spam-Detector:</strong> Built an end-to-end spam classification pipeline using tokenization and TF-IDF, evaluating Logistic Regression and SVM inside an interactive Streamlit web app. (<a href="https://github.com/Anurag637/Email-Spam-Detector" target="_blank" rel="noreferrer">github.com/Anurag637/Email-Spam-Detector</a>).</li>
             </ul>
           </div>
 
           <div class="resume-block">
             <h4>Education, Honors &amp; Certifications</h4>
             <ul class="bullet-list">
-              <li><strong>K. R. Mangalam University (2023 – 2027):</strong> B.Tech Computer Science (AI &amp; ML), CGPA 8.5 / 10.0, Gurugram.</li>
-              <li><strong>LPM Public School (2022):</strong> Senior Secondary — Science Stream, 79%, Gorakhpur.</li>
-              <li><strong>1st Prize Winner:</strong> HACK4 Kaggle Hackathon (April 2025).</li>
-              <li><strong>Certifications:</strong> Oracle AI Foundations Associate (Sep 2025), ISRO Data Processing &amp; ML (Feb 2025), Cognitive Class Prompt Engineering (Jan 2025), IBM Data Analysis with Python (Nov 2023).</li>
+              <li><strong>K. R. Mangalam University (2023 – 2027):</strong> B.Tech — Computer Science (AI &amp; ML) | CGPA: 8.5 / 10.0, Gurugram, Haryana.</li>
+              <li><strong>LPM Public School (2022):</strong> Senior Secondary — Science Stream (12th Grade) | Percentage: 79%, Gorakhpur, Uttar Pradesh.</li>
+              <li><strong>Achievement:</strong> First Prize Winner — HACK4 Kaggle Hackathon (April 2025).</li>
+              <li><strong>Certifications:</strong> AI Foundations Associate — Oracle (Sep 2025), Data Processing using Python &amp; ML — ISRO (Feb 2025), Prompt Engineering — Cognitive Class (Jan 2025), Data Analysis with Python — IBM (Nov 2023).</li>
             </ul>
           </div>
+          <!-- RESUME_CONTENT_END -->
         </div>
       </div>
     </dialog>

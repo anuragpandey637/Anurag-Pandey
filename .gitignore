@@ -22,3 +22,7 @@ yarn-debug.log*
 yarn-error.log*
 check.js
 tmp_*
+
+# Private Local Resume Studio (never pushed to GitHub or Vercel!)
+resume-editor/
+Edit-Resume.bat

@@ -25,41 +25,16 @@ const PROJECTS = {
     tradeoff:
       "Centralized FastAPI routing logic, request caching, and monitoring controls in one proxy layer paired with an interactive Playground UI.",
     highlights: [
-      "Routes across Google Gemini, Groq, OpenRouter, Hugging Face Router, and local models (Ollama, LM Studio, llama.cpp, vLLM).",
-      "Includes SSE streaming, semantic caching, PII guardrails, circuit breakers, Arena benchmarks, and OpenAI /v1/* SDK compatibility.",
-      "Live QChat 3.1 interface deployed at qchat-eta.vercel.app with multi-tenant isolation and Developer Workbench."
+      "Routes across 5 provider backends: Google Gemini, Groq, OpenRouter, Hugging Face Router, and local models (Ollama, LM Studio, llama.cpp, vLLM).",
+      "10 pytest test modules covering SSE streaming, semantic caching, PII guardrails, circuit breakers, Arena benchmarks, and OpenAI /v1/* compatibility.",
+      "Live QChat 3.1 interface deployed at qchat-eta.vercel.app with multi-tenant isolation and Developer Workbench (103 repo files)."
     ],
     repoUrl: "https://github.com/Anurag637/QChat",
     cloneUrl: "https://github.com/Anurag637/QChat.git",
     demoUrl: "https://qchat-eta.vercel.app/"
   },
-  "solver-standalone": {
-    eyebrow: "02 / Microservice API",
-    title: "Solver-Standalone — Vision & OCR API",
-    summary:
-      "Cloud-hosted asynchronous visual screen solver microservice built with FastAPI and Python, separating screen capture preprocessing and OCR extraction from upstream multimodal reasoning.",
-    pipeline: [
-      "Screen Capture Input",
-      "FastAPI Async Router",
-      "OCR Preprocessing",
-      "Multimodal Reasoning",
-      "JSON Response"
-    ],
-    problem:
-      "Coupling image preprocessing, OCR text parsing, and model inference inside one blocking handler makes debugging and worker scaling brittle.",
-    tradeoff:
-      "Separated non-blocking FastAPI preprocessing from upstream model calls under Uvicorn ASGI behind typed OpenAPI contracts and CORS rules.",
-    highlights: [
-      "Deployed live on Render Cloud via Uvicorn ASGI.",
-      "Interactive OpenAPI / Swagger endpoints with CORS support.",
-      "Cleanly isolates preprocessing stages from upstream inference."
-    ],
-    repoUrl: "https://github.com/Anurag637/Solver-Standalone",
-    cloneUrl: "https://github.com/Anurag637/Solver-Standalone.git",
-    demoUrl: "https://solver-backend-a2ij.onrender.com/"
-  },
   "deepfake-detection": {
-    eyebrow: "03 / Multimodal Forensics Studio",
+    eyebrow: "02 / Multimodal Forensics Studio",
     title: "VeriLens AI — Multimodal Deepfake Forensics",
     summary:
       "Upgraded from the DFDC / FaceForensics++ Keras CNN prototype into a full-stack React 19 + TypeScript + FastAPI + PyTorch multimodal deepfake forensics platform for images, videos, audio clips, and live webcams.",
@@ -86,7 +61,7 @@ const PROJECTS = {
     secondaryDemoLabel: "HF Space ↗"
   },
   "resume-ranking": {
-    eyebrow: "04 / Hiring Intelligence Platform",
+    eyebrow: "03 / Hiring Intelligence Platform",
     title: "TalentRank Pro — Resume Screening & Ranking",
     summary:
       "Transformed from the Edunet Foundation TechSaksham (Microsoft & SAP) Streamlit prototype into a 100% free, multi-tenant FastAPI + SQLAlchemy 2.0 (SQLite / PostgreSQL) resume screening and ranking platform.",
@@ -111,7 +86,7 @@ const PROJECTS = {
     demoUrl: "https://talentrank-pro.onrender.com"
   },
   "spam-classification": {
-    eyebrow: "05 / C-DAC Data Science Internship",
+    eyebrow: "04 / C-DAC Data Science Internship",
     title: "Spam Email Classification System",
     summary:
       "End-to-end NLP classification pipeline built during C-DAC Noida internship using tokenization and TF-IDF vectorization, evaluating Logistic Regression and SVM models in a live Streamlit web app.",
@@ -496,6 +471,14 @@ function initContactForm() {
     const { name, emailAddr, subject, msg } = buildPayload();
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name} (${emailAddr})\n\n${msg}`)}`;
     if (feedback) feedback.textContent = "Opened your default email client with this draft.";
+  });
+
+  document.getElementById("contact-gmail-btn")?.addEventListener("click", () => {
+    const { name, emailAddr, subject, msg } = buildPayload();
+    const body = `${name || emailAddr ? `From: ${name} (${emailAddr})\n\n` : ""}${msg}`;
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(gmailUrl, "_blank", "noopener,noreferrer");
+    if (feedback) feedback.textContent = "Opened Gmail Web compose in a new tab.";
   });
 
   document.getElementById("contact-copy-draft-btn")?.addEventListener("click", () => {

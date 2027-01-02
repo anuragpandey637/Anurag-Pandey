@@ -185,7 +185,7 @@ export function initPortrait3DEngine() {
         vec3 base = col.rgb * shade * ao;
         // Very subtle soft specular (never greasy on skin) + crisp emerald/sky 3D edge rim
         base += spec * mix(0.02, 0.05, uDark) * vec3(0.95, 0.98, 1.0);
-        base += rim * mix(0.22, 0.62, uDark) * mix(emerald, sky, 0.45 + 0.55 * vUv.x);
+        base += rim * mix(0.32, 0.64, uDark) * mix(emerald, sky, 0.45 + 0.55 * vUv.x);
         float keySweep = smoothstep(0.45, 1.0, dot(n, lKey)) * 0.055;
         base += keySweep * mix(sky, emerald, 0.5) * uDark;
         gl_FragColor = vec4(clamp(base, 0.0, 1.0), alpha);
@@ -464,13 +464,13 @@ export function initPortrait3DEngine() {
     const H = 176;
     const cCan = document.createElement("canvas");
     cCan.width = W; cCan.height = H;
-    const cCtx = cCan.getContext("2d");
+    const cCtx = cCan.getContext("2d", { willReadFrequently: true });
     cCtx.drawImage(colorImg, 0, 0, W, H);
     const cData = cCtx.getImageData(0, 0, W, H).data;
 
     const dCan = document.createElement("canvas");
     dCan.width = W; dCan.height = H;
-    const dCtx = dCan.getContext("2d");
+    const dCtx = dCan.getContext("2d", { willReadFrequently: true });
     dCtx.drawImage(dataImg, 0, 0, W, H);
     const dData = dCtx.getImageData(0, 0, W, H).data;
 
